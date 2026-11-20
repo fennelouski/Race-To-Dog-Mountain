@@ -64,6 +64,78 @@ enum ComputerDifficulty: Int, CaseIterable, Identifiable, Sendable, Codable {
     }
 }
 
+
+/// A second roster at existing difficulty settings. The raw names are stable
+/// persistence identifiers; they do not change ComputerDifficulty's Codable IDs.
+enum MountainRivalProfile: String, CaseIterable, Codable, Identifiable, Sendable {
+    case bea, pip, kit, cleo, nell, rue, otis, tavi, zelda, flora, remy, ivor, fern, lark, rowan
+    var id: String { rawValue }
+    var name: String { rawValue.capitalized }
+    var symbol: String {
+        let choices = ["sparkle", "shield.fill", "triangle.fill", "eye.fill", "moon.fill", "bolt.fill", "paperplane.fill", "location.fill", "scope", "leaf.fill", "hare.fill", "flame.fill", "flag.fill", "bird.fill", "tree.fill"]
+        return choices[max(0, difficulty.rawValue - 1)]
+    }
+    static let preferenceKey = "selectedMountainRivalProfile.v1"
+    static var chosen: Self? {
+        MountainExperience.defaults.string(forKey: preferenceKey).flatMap(Self.init(rawValue:))
+    }
+    var difficulty: ComputerDifficulty {
+        switch self {
+        case .bea: .level2
+        case .pip: .level3
+        case .kit: .level4
+        case .cleo: .level5
+        case .nell: .level6
+        case .rue: .level7
+        case .otis: .level8
+        case .tavi: .level9
+        case .zelda: .level10
+        case .flora: .level11
+        case .remy: .level12
+        case .ivor: .level13
+        case .fern: .level14
+        case .lark: .level15
+        case .rowan: .level16
+        }
+    }
+
+    fileprivate func score(_ f: RivalFeatures) -> Double {
+        let v = Double(f.gain), high = Double(f.highest), low = Double(f.lowest)
+        let count = Double(f.replies), spread = high - low
+        switch self {
+        case .bea: return v
+        case .pip: return v * 0.6 - high * 2
+        case .kit: return v * 0.8 - count * 30
+        case .cleo: return v * 0.8 - f.mean * 2
+        case .nell: return v - spread * 1.9
+        case .rue: return v + spread * 1.8
+        case .otis: return v * 0.6 - high + Double(f.mobilityAfterBest) * 20
+        case .tavi: return v * 0.4 - high * 0.6 + Double(f.minimumMobility) * 34
+        case .zelda: return v * 0.6 - Double(f.threats) * 60 - high * 0.1
+        case .flora: return v * 0.5 + (f.replies.isMultiple(of: 2) ? 38 : 0) - count
+        case .remy: return v * 0.5 - low * 2 + count * 4
+        case .ivor: return v * 2 - count * 12
+        case .fern: return f.replies == 0 && f.lead > 0 ? 500 : v * 0.6 - count * 12 - high * 0.6
+        case .lark: return f.lead < 0 ? v + spread * 2.5 : v - high * 1.4
+        case .rowan:
+            return f.lead < 0 ? v * 1.8 + Double(f.mobilityAfterBest) * 15
+                : v * 0.6 - Double(f.threats) * 35 - count * 8
+        }
+    }
+}
+
+fileprivate struct RivalFeatures {
+    let gain: Int
+    let highest: Int
+    let lowest: Int
+    let replies: Int
+    let mean: Double
+    let threats: Int
+    let mobilityAfterBest: Int
+    let minimumMobility: Int
+    let lead: Int
+}
+
 struct MountainGame: Sendable, Codable {
 #if os(tvOS)
     static let maximumBoardSize = 15
@@ -162,6 +234,51 @@ struct MountainGame: Sendable, Codable {
         let alternatives = Array(choices.dropFirst().prefix(difficulty.rawValue < 4 ? choices.count : 3))
         return alternatives.randomElement(using: &random) ?? best
     }
+
+    func computerMove(profile: MountainRivalProfile, adjustment: Int = 0, roll: Double? = nil) -> Int? {
+        var random = SystemRandomNumberGenerator()
+        return computerMove(profile: profile, adjustment: adjustment, roll: roll, using: &random)
+    }
+
+    /// Single board pass plus one scan of each outgoing line. No extra recursive
+    /// branches, and no modification to the existing opponent's search.
+    func computerMove<R: RandomNumberGenerator>(profile: MountainRivalProfile, adjustment: Int = 0,
+                                                  roll: Double? = nil, using random: inout R) -> Int? {
+        let moves = legalMoves
+        guard !moves.isEmpty else { return nil }
+        var ownMobility = Array(repeating: 0, count: size)
+        for tile in tiles where tile.value > 0 {
+            ownMobility[turn == 0 ? tile.id / size : tile.id % size] += 1
+        }
+        func evaluate(_ id: Int) -> RivalFeatures {
+            var highest = 0, lowest = Int.max, count = 0, sum = 0, threats = 0
+            var mobilityAfterBest = 0, minimumMobility = Int.max
+            for offset in 0..<size {
+                let response = turn == 0 ? offset * size + id % size : (id / size) * size + offset
+                let value = tiles[response].value
+                guard response != id, value > 0 else { continue }
+                let mobility = ownMobility[offset] - 1
+                if value > highest { highest = value; mobilityAfterBest = mobility }
+                lowest = min(lowest, value); minimumMobility = min(minimumMobility, mobility)
+                count += 1; sum += value
+                if value * 100 > size * size * 65 { threats += 1 }
+            }
+            return RivalFeatures(gain: tiles[id].value, highest: highest, lowest: count > 0 ? lowest : 0,
+                                 replies: count, mean: count > 0 ? Double(sum) / Double(count) : 0,
+                                 threats: threats, mobilityAfterBest: mobilityAfterBest,
+                                 minimumMobility: count > 0 ? minimumMobility : 0,
+                                 lead: scores[turn] + tiles[id].value - scores[1 - turn])
+        }
+        let features = moves.map { ($0, evaluate($0)) }
+        let safe = features.filter { $0.1.replies != 0 || $0.1.lead >= 0 }
+        let ranked = (safe.isEmpty ? features : safe).map { ($0.0, profile.score($0.1)) }
+            .sorted { $0.1 == $1.1 ? $0.0 < $1.0 : $0.1 > $1.1 }.map { $0.0 }
+        guard let best = ranked.first else { return nil }
+        let accuracy = min(1, max(0, profile.difficulty.accuracy + Double(min(2, max(-2, adjustment))) * 0.0125))
+        if (roll ?? Double.random(in: 0..<1, using: &random)) < accuracy || ranked.count == 1 { return best }
+        return ranked.dropFirst().prefix(profile.difficulty.rawValue < 4 ? ranked.count : 3).randomElement(using: &random) ?? best
+    }
+
     /// True when this move leaves the next player stuck while the mover trails.
     func endsInLoss(_ id: Int) -> Bool {
         var next = self
@@ -297,6 +414,8 @@ struct MountainReplay: Sendable, Codable {
     let before: MountainGame
     let tileID: Int
     let difficulty: ComputerDifficulty
+    var rivalProfileID: String? = nil
+    var rivalName: String { rivalProfileID.flatMap(MountainRivalProfile.init(rawValue:))?.name ?? difficulty.displayName }
     var after: MountainGame {
         var result = before
         result.play(tileID)
@@ -416,6 +535,43 @@ struct MountainHistory: Codable, Sendable {
                 game.play(legal.randomElement()!)
             }
         }
+        // The new roster is selectable independently of the eighteen saved difficulty IDs.
+        let roster = MountainRivalProfile.allCases
+        assert(roster.count == 15 && Set(roster.map(\.id)).count == 15)
+        assert(ComputerDifficulty.allCases.map(\.rawValue) == Array(0..<18))
+        for profile in roster {
+            let decoded = try! JSONDecoder().decode(MountainRivalProfile.self, from: JSONEncoder().encode(profile))
+            assert(decoded == profile)
+        }
+        var fixtureSeed: UInt64 = 7331
+        func choice(_ n: Int) -> Int {
+            fixtureSeed = fixtureSeed &* 1_664_525 &+ 1_013_904_223
+            return Int((fixtureSeed & 0xffff_ffff) % UInt64(n))
+        }
+        var fingerprints = Array(repeating: [Int](), count: roster.count)
+        for board in 0..<500 {
+            let size = 4 + board % 7
+            var tiles = Array(1...(size * size))
+            for i in stride(from: tiles.count - 1, through: 1, by: -1) { tiles.swapAt(i, choice(i + 1)) }
+            var state = MountainGame(size: size, values: tiles, firstPlayer: board % 2, startingLine: choice(size))
+            for _ in 0..<choice(size * size) {
+                guard !state.isOver else { break }
+                let legal = state.legalMoves
+                assert(state.play(legal[choice(legal.count)]))
+            }
+            for (index, profile) in roster.enumerated() {
+                let best = state.computerMove(profile: profile, roll: 0)
+                if let best {
+                    assert(state.canPlay(best))
+                    if state.legalMoves.contains(where: { !state.endsInLoss($0) }) {
+                        assert(!state.endsInLoss(best))
+                    }
+                    assert(state.computerMove(profile: profile, roll: 0) == best)
+                    fingerprints[index].append(best)
+                } else { assert(state.isOver) }
+            }
+        }
+        assert(Set(fingerprints).count == roster.count, "Every new rival must produce a different legal decision signature")
         for side in [4, 6] {
             let fair = MountainGame.balanced(size: side, firstPlayer: 1, candidates: 8)
             assert(fair.isValid && fair.turn == 1 && fair.moves == 0)
@@ -512,11 +668,15 @@ struct MountainSky {
     }
 }
 
-/// An isolated, deterministic teaching board. Never enters saved games or learning.
+/// Snapshots of a single teaching board, played by the same rules as a match.
+/// No step swaps in a new board; the real move removes only its own tile.
 struct MountainTutorial {
     static let lastStep = 4
+    private static let startingBoard = MountainGame(
+        size: 4, values: [4, 11, 2, 8, 13, 6, 15, 1, 7, 16, 3, 10, 12, 5, 14, 9],
+        firstPlayer: 0, startingLine: 1)
     private(set) var step = 0
-    private var states = [MountainGame(size: 4, values: [4, 11, 2, 8, 13, 6, 15, 1, 7, 16, 3, 10, 12, 5, 14, 9], firstPlayer: 0, startingLine: 1)]
+    private var states = [MountainTutorial.startingBoard]
     private var choices: [Int] = []
     var game: MountainGame { states[step] }
     var finished: Bool { step == Self.lastStep }
@@ -525,6 +685,7 @@ struct MountainTutorial {
     var lastPoints: Int { lastMove.map { states[step - 1].tiles[$0].value } ?? 0 }
     @discardableResult mutating func choose(_ tile: Int) -> Bool {
         guard !finished, game.canPlay(tile) else { return false }
+        if canGoForward && choices[step] == tile { step += 1; return true }
         var next = game
         guard next.play(tile) else { return false }
         states = Array(states.prefix(step + 1)) + [next]
@@ -532,17 +693,32 @@ struct MountainTutorial {
         step += 1
         return true
     }
-#if os(iOS) || TALLY_IOS_TUTORIAL_CHECK
-    /// Paging may demonstrate a new step, but revisiting never overwrites a chosen move.
+    /// Paging demonstrates a legal move only when no recorded next step exists.
     @discardableResult mutating func advancePage() -> Bool {
         if canGoForward { navigate(to: step + 1); return true }
         guard !finished, let example = game.legalMoves.first else { return false }
         return choose(example)
     }
-#endif
     mutating func navigate(to page: Int) {
         guard (0..<states.count).contains(page) else { return }
         step = page
+    }
+
+    /// A change that naturally reverses on Back: `tile` has just been removed
+    /// on forward travel or restored on backward travel.
+    struct StepChange: Equatable {
+        let tile: Int
+        let points: Int
+        let player: Int
+        let forward: Bool
+    }
+    func change(from previousStep: Int) -> StepChange? {
+        guard abs(step - previousStep) == 1, states.indices.contains(previousStep) else { return nil }
+        let before = min(previousStep, step)
+        guard choices.indices.contains(before) else { return nil }
+        let tile = choices[before]
+        return StepChange(tile: tile, points: states[before].tiles[tile].value,
+                          player: states[before].turn, forward: step > previousStep)
     }
 }
 

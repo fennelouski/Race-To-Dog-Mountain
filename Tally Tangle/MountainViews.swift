@@ -466,10 +466,12 @@ struct MountainHome: View {
     private func startLocal(passAndPlay: Bool = false, againstComputer: Bool = false) {
         let computers = passAndPlay ? [false, false] : againstComputer ? [false, true] : [firstAI, secondAI]
         let key = learningKey(computers: computers)
-        let context = adaptiveDifficulty ? key.map { learningStore.begin(key: $0) } : nil
-        let profile = context.map { learningStore.learning(for: $0.key).difficulty } ?? manualDifficulty
+        let roster = computers.filter { $0 }.count == 1 ? MountainRivalProfile.chosen : nil
+        let context = adaptiveDifficulty && roster == nil ? key.map { learningStore.begin(key: $0) } : nil
+        let profile = roster?.difficulty ?? context.map { learningStore.learning(for: $0.key).difficulty } ?? manualDifficulty
         var next = SavedMountainGame(size: size, names: names, computers: computers, difficulty: profile, adjustment: 0)
         next.learning = context
+        next.rivalProfileID = roster?.rawValue
         if computers == [true, true] { next.firstDifficulty = MountainGameView.storedFirstDifficulty }
         library.save(next); selection = next; gamePresentation = UUID(); playing = true
     }
@@ -527,184 +529,6 @@ struct MountainHome: View {
 }
 
 
-private struct MountainRules: View {
-    var onPlay: () -> Void
-    @State private var lesson: MountainTutorial = {
-        var lesson = MountainTutorial()
-#if DEBUG
-        // Marketing capture can open the guide partway through.
-        for _ in 0..<(MountainShowcase.scene?.tutorialSteps ?? 0) { lesson.choose(lesson.game.legalMoves[lesson.game.legalMoves.count / 2]) }
-#endif
-        return lesson
-    }()
-    @State private var feedback: [MountainMoveFeedback] = []
-    @Environment(\.dynamicTypeSize) private var typeSize
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @AppStorage("animationsEnabled", store: MountainExperience.defaults) private var animationsEnabled = true
-#if os(iOS)
-    @Environment(\.layoutDirection) private var layoutDirection
-    private var titles: [String] {
-        let row = String(localized: "Row \(lesson.game.row + 1) highlighted")
-        let column = String(localized: "Column \(lesson.game.column + 1) highlighted")
-        return [row, column, row, column, String(localized: "Ready to tangle")]
-    }
-    private let details = [
-        String(localized: "Sets the next player's column"),
-        String(localized: "Sets the next player's row"),
-        String(localized: "Sets the next player's column"),
-        String(localized: "Sets the next player's row"),
-        String(localized: "When the next player has no moves, the higher score wins.")
-    ]
-#else
-    private let titles = [String(localized: "Follow the gold row"), String(localized: "Now try the mint column"), String(localized: "Think one move ahead"), String(localized: "Leave a good path"), String(localized: "Ready to tangle")]
-    private let details = [String(localized: "Tap a gold number. It adds to your score."), String(localized: "Your choice set this column. Tap a mint number."), String(localized: "Pick a gold number. Notice which column you leave."), String(localized: "Take a mint number. Used tiles stay empty."), String(localized: "When the next player has no moves, the higher score wins.")]
-#endif
-    var body: some View {
-        NavigationStack {
-            GeometryReader { geometry in
-                ScrollView {
-                    VStack(spacing: 16) {
-                        legacySwipeRegion(
-                            MountainReservedText(lines: typeSize.isAccessibilitySize ? 4 : 2) { Text(titles[lesson.step]).id(lesson.step).transition(pageTransition) }
-                            .font(.title2.bold()).multilineTextAlignment(.center)
-                            .accessibilityAddTraits(.isHeader).accessibilityIdentifier("tutorial-heading")
-                            .animation(pageAnimation, value: lesson.step)
-                        )
-                        HStack(spacing: 16) { score(0); score(1) }
-                        MountainBoard(game: lesson.game, availableWidth: boardSide(geometry.size), fitAllSizes: true,
-                                      interactive: !lesson.finished, lastMove: lesson.lastMove,
-                                      lastPoints: lesson.lastPoints) { choose($0) }
-                            .accessibilityIdentifier("tutorial-board")
-                        legacySwipeRegion(
-                            MountainReservedText(lines: typeSize.isAccessibilitySize ? 9 : detailLines) { Text(details[lesson.step]).id(lesson.step).transition(pageTransition) }
-                            .font(.body).multilineTextAlignment(.center)
-                            .animation(pageAnimation, value: lesson.step)
-                        )
-                        HStack(spacing: 16) {
-                            Button { navigate(lesson.step - 1) } label: { Image(systemName: "chevron.left").frame(width: 44, height: 44) }
-                                .disabled(lesson.step == 0).accessibilityLabel("Previous step").accessibilityIdentifier("tutorial-back")
-                            HStack(spacing: 8) {
-                                ForEach(0...MountainTutorial.lastStep, id: \.self) { page in
-                                    Circle().fill(page == lesson.step ? MountainStyle.gold : MountainStyle.cream.opacity(0.25)).frame(width: 7, height: 7)
-                                }
-                            }.frame(maxWidth: .infinity).accessibilityElement(children: .ignore)
-                                .accessibilityLabel("Step \(lesson.step + 1) of \(MountainTutorial.lastStep + 1)")
-                            Button(action: nextPage) { Image(systemName: "chevron.right").frame(width: 44, height: 44) }
-                                .disabled(!nextPageEnabled).accessibilityLabel(nextPageLabel).accessibilityIdentifier("tutorial-next")
-                        }
-#if os(iOS)
-                        if !lesson.finished {
-                            Image(systemName: "hand.draw")
-                                .font(.footnote).foregroundStyle(MountainStyle.cream.opacity(0.72))
-                                .accessibilityHidden(true)
-                        }
-#endif
-                        Button(action: onPlay) { Text("Play").frame(maxWidth: .infinity) }
-                            .buttonStyle(MountainButton(prominent: true))
-                            .opacity(lesson.finished ? 1 : 0).disabled(!lesson.finished).accessibilityHidden(!lesson.finished)
-                            .accessibilityIdentifier("tutorial-finish")
-                    }.padding(16).frame(maxWidth: 520).frame(maxWidth: .infinity)
-                }.scrollIndicators(.hidden)
-#if os(iOS)
-                    // Observe horizontal drags on the whole guide without taking over tile taps or vertical scrolling.
-                    .simultaneousGesture(pageSwipe)
-#endif
-                    .overlayPreferenceValue(MountainMoveAnchors.self) { anchors in
-                        MountainMoveEffects(events: $feedback, anchors: anchors, reduceMotion: reduceMotion || !animationsEnabled)
-                    }
-            }.background(MountainStyle.ink).navigationTitle("How to play").mountainInlineTitle()
-                .toolbar {
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Image(systemName: "xmark").frame(minWidth: 44, minHeight: 44) }
-                            .accessibilityLabel("Close guide").accessibilityIdentifier("close-tutorial")
-                    }
-                    ToolbarItem(placement: .confirmationAction) {
-                        if !lesson.finished {
-                            Button(action: onPlay) { Label("Play", systemImage: "play.fill").frame(minHeight: 44) }
-                                .accessibilityIdentifier("tutorial-play")
-                        }
-                    }
-                }
-        }.foregroundStyle(MountainStyle.cream).tint(MountainStyle.gold).preferredColorScheme(.dark)
-    }
-    private var pageAnimation: Animation? { reduceMotion || !animationsEnabled ? nil : .easeInOut(duration: 0.25) }
-    private var pageTransition: AnyTransition { reduceMotion || !animationsEnabled ? .identity : .asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .move(edge: .leading).combined(with: .opacity)) }
-    private var pageSwipe: some Gesture {
-        DragGesture(minimumDistance: 35).onEnded { value in
-            guard abs(value.translation.width) > abs(value.translation.height) else { return }
-#if os(iOS)
-            guard abs(value.translation.width) >= 44,
-                  abs(value.translation.width) > abs(value.translation.height) * 1.35 else { return }
-            let isForward = layoutDirection == .rightToLeft ? value.translation.width > 0 : value.translation.width < 0
-            if isForward { nextPage() }
-            else if lesson.step > 0 { navigate(lesson.step - 1) }
-#else
-            navigate(lesson.step + (value.translation.width < 0 ? 1 : -1))
-#endif
-        }
-    }
-    @ViewBuilder private func legacySwipeRegion<Content: View>(_ content: Content) -> some View {
-#if os(iOS)
-        content
-#else
-        content.contentShape(Rectangle()).gesture(pageSwipe)
-#endif
-    }
-    private var detailLines: Int {
-#if os(iOS)
-        5
-#else
-        3
-#endif
-    }
-    private var nextPageEnabled: Bool {
-#if os(iOS)
-        !lesson.finished
-#else
-        lesson.canGoForward
-#endif
-    }
-    private var nextPageLabel: Text {
-#if os(iOS)
-        Text("Step \(min(lesson.step + 2, MountainTutorial.lastStep + 1)) of \(MountainTutorial.lastStep + 1)")
-#else
-        Text("Next completed step")
-#endif
-    }
-    private func nextPage() {
-#if os(iOS)
-        feedback.removeAll()
-        lesson.advancePage()
-#else
-        navigate(lesson.step + 1)
-#endif
-    }
-    private func boardSide(_ size: CGSize) -> CGFloat { min(max(176, size.height * 0.44), min(400, size.width - 32)) }
-    private func navigate(_ step: Int) { feedback.removeAll(); lesson.navigate(to: step) }
-    private func choose(_ tile: Int) {
-        let before = lesson.game
-        guard lesson.choose(tile) else { return }
-        if !reduceMotion && animationsEnabled {
-            feedback = MountainMoveFeedback(id: lesson.step, tile: tile, player: before.turn,
-                                            points: before.tiles[tile].value, maximum: 16).adding(to: feedback)
-        }
-    }
-    private func score(_ player: Int) -> some View {
-        HStack(spacing: 12) {
-            Text(player == 0 ? String(localized: "You") : String(localized: "Friend")).font(.subheadline.bold())
-            Spacer(minLength: 4)
-            MountainReservedText { MountainScoreNumber(value: Double(lesson.game.scores[player])) }
-                .font(.title2.bold()).frame(width: 48)
-                .anchorPreference(key: MountainMoveAnchors.self, value: .bounds) { [.score(player): $0] }
-        }.padding(12).foregroundStyle(MountainStyle.player(player))
-            .background(MountainStyle.player(player).opacity(0.1), in: RoundedRectangle(cornerRadius: 16))
-            .overlay { MountainPlayerHighlight(player: player, active: lesson.game.turn == player && !lesson.finished) }
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(player == 0 ? String(localized: "You, \(lesson.game.scores[player]) points. Row player.") : String(localized: "Friend, \(lesson.game.scores[player]) points. Column player."))
-    }
-}
-
 private struct MountainGameView: View {
     @State private var names: [String]
     @AppStorage("player1Color", store: MountainExperience.defaults) private var firstColor = 0
@@ -726,6 +550,7 @@ private struct MountainGameView: View {
     @State private var feedback: [MountainMoveFeedback] = []
     @State private var moveIntensity = 0.2
     @State private var difficulty: ComputerDifficulty
+    @State private var roster: MountainRivalProfile?
     /// Player 1's own rival when the computer plays itself.
     @State private var firstDifficulty: ComputerDifficulty
     static var storedFirstDifficulty: ComputerDifficulty {
@@ -770,6 +595,7 @@ private struct MountainGameView: View {
         self.onLeave = onLeave; self.onSave = onSave; self.onFindGame = onFindGame; self.isFindingGame = isFindingGame
         self.learningStore = learningStore
         _difficulty = State(initialValue: saved?.difficulty ?? difficulty)
+        _roster = State(initialValue: saved?.rivalProfileID.flatMap(MountainRivalProfile.init(rawValue:)))
         _firstDifficulty = State(initialValue: saved?.firstDifficulty ?? Self.storedFirstDifficulty)
         _learning = State(initialValue: saved?.learning)
         _savedID = State(initialValue: saved?.id ?? UUID())
@@ -843,7 +669,7 @@ private struct MountainGameView: View {
             .onChange(of: geometry.size) { _, _ in feedback.removeAll() }
             .onChange(of: scenePhase) { _, phase in if phase != .active { feedback.removeAll() }; publishDisplay() }
             .onChange(of: reduceMotion) { _, reduced in if reduced { feedback.removeAll() } }
-            .sheet(item: $customizing) { player in MountainHumanEditor(identity: names[player.id], seat: player.id, profiles: $humanProfiles, computer: $computers[player.id], difficulty: player.id == 0 && computers[1] ? $firstDifficulty : $difficulty, levelKey: player.id == 0 && computers[1] ? "firstComputerLevel" : "computerLevel", adaptive: $adaptiveDifficulty, canResetLearning: computers.contains(false), onResetLearning: { if let human = computers[player.id] ? computers.firstIndex(of: false) : player.id { learningStore?.reset(key: MountainLearningStore.key(name: names[human], size: game.size, seat: human)) } }, onDifficultyChanged: { rolesChanged = true; learning = nil; if player.id == 0 && computers[1] { MountainExperience.defaults.set(firstDifficulty.rawValue, forKey: "firstComputerLevel") } else { computerLevel = difficulty.rawValue }; persist() }).mountainSheetSize() }
+            .sheet(item: $customizing) { player in MountainHumanEditor(identity: names[player.id], seat: player.id, profiles: $humanProfiles, computer: $computers[player.id], difficulty: player.id == 0 && computers[1] ? $firstDifficulty : $difficulty, levelKey: player.id == 0 && computers[1] ? "firstComputerLevel" : "computerLevel", adaptive: $adaptiveDifficulty, canResetLearning: computers.contains(false), onResetLearning: { if let human = computers[player.id] ? computers.firstIndex(of: false) : player.id { learningStore?.reset(key: MountainLearningStore.key(name: names[human], size: game.size, seat: human)) } }, onDifficultyChanged: { rolesChanged = true; learning = nil; if player.id == 0 && computers[1] { MountainExperience.defaults.set(firstDifficulty.rawValue, forKey: "firstComputerLevel") } else { roster = nil; computerLevel = difficulty.rawValue }; persist() }).mountainSheetSize() }
             .onAppear {
                 displayHub.claim(owner: savedID); if game.isOver { resultPresented = true }; publishDisplay(); MountainReminders.cancelUnfinished()
 #if DEBUG
@@ -884,8 +710,10 @@ private struct MountainGameView: View {
                 guard !MountainShowcase.freezesComputer, scenePhase == .active, MountainPlatform.isActive, !leavingGame, !replaying, !gameHelp, !gameSettings, !isFindingGame, customizing == nil, !resultPresented, resolution == nil, !waitingForStart, !game.isOver, computers[game.turn] else { return }
                 do { try await Task.sleep(for: .milliseconds(700)) } catch { return }
                 let snapshot = game, profile = rival(game.turn), skill = matchAdjustment
+                let selected = rosterProfile(game.turn)
                 let next = await Task.detached(priority: .userInitiated) {
-                    snapshot.computerMove(difficulty: profile, adjustment: skill)
+                    if let selected { return snapshot.computerMove(profile: selected, adjustment: skill) }
+                    return snapshot.computerMove(difficulty: profile, adjustment: skill)
                 }.value
                 guard !Task.isCancelled, !leavingGame, !replaying, !gameHelp, !gameSettings, !isFindingGame, customizing == nil, !resultPresented, resolution == nil, scenePhase == .active, MountainPlatform.isActive, game.moves == snapshot.moves, computers[game.turn] else { return }
                 if let next { move(next, computer: true) }
@@ -1002,7 +830,7 @@ private struct MountainGameView: View {
         return Button { replaying = true } label: {
             HStack(spacing: 10) {
                 if let replay { OpponentPortrait(difficulty: replay.difficulty, size: 28) }
-                Text(replay.map { String(localized: "Replay \($0.difficulty.name)’s move") } ?? String(localized: "Replay"))
+                Text(replay.map { String(localized: "Replay \($0.rivalName)’s move") } ?? String(localized: "Replay"))
                     .font(.subheadline.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7)
                 Image(systemName: "play.fill").font(.caption)
             }
@@ -1064,7 +892,8 @@ private struct MountainGameView: View {
     private func rival(_ seat: Int) -> ComputerDifficulty { seat == 0 && computers[1] ? firstDifficulty : difficulty }
     /// Two copies of one rival show its two looks, painting and Fonster, so the seats stay distinct.
     private func twin(_ seat: Int) -> Bool { seat == 0 && computers == [true, true] && firstDifficulty == difficulty }
-    private func playerName(_ index: Int) -> String { computers[index] ? rival(index).displayName : MountainHumanProfile.read(identity: names[index], data: humanProfiles).displayName }
+    private func rosterProfile(_ seat: Int) -> MountainRivalProfile? { seat == 0 && computers[1] ? nil : roster }
+    private func playerName(_ index: Int) -> String { computers[index] ? (rosterProfile(index)?.name ?? rival(index).displayName) : MountainHumanProfile.read(identity: names[index], data: humanProfiles).displayName }
     private var header: some View { headerBar(vertical: false) }
     /// A screen that reserves a whole side column (iPhone Duo's outer display keeps one for its
     /// status bar and camera) gets the controls stacked down that column, as Apple's own apps do.
@@ -1162,7 +991,7 @@ private struct MountainGameView: View {
         if let next, next != computers { computers = next }
         restart(board: board)
         if let rival {
-            difficulty = rival; computerLevel = rival.rawValue
+            roster = nil; difficulty = rival; computerLevel = rival.rawValue
             learning = nil; rolesChanged = true; persist()
         }
     }
@@ -1178,7 +1007,11 @@ private struct MountainGameView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 10) {
                 let profile = MountainHumanProfile.read(identity: names[player], data: humanProfiles)
-                if computers[player] {
+                if computers[player], let profile = rosterProfile(player) {
+                    Image(systemName: profile.symbol).font(.system(size: 23, weight: .semibold))
+                        .frame(width: 48, height: 48).background(MountainStyle.mint.opacity(0.16), in: Circle())
+                        .accessibilityHidden(true)
+                } else if computers[player] {
                     OpponentPortrait(difficulty: rival(player), size: 48, twin: twin(player), thinking: game.turn == player && !game.isOver && !waitingForStart && !replaying && !leavingGame, reaction: lastComputerMove?.after.moves ?? 0, activity: avatarActivity(player))
                 } else {
                     MountainAvatar(name: profile.displayName, symbol: profile.symbol, style: profile.resolvedStyle, photoID: profile.photoID, activity: avatarActivity(player))
@@ -1214,7 +1047,7 @@ private struct MountainGameView: View {
         if !reduceMotion { feedback = event.adding(to: feedback) }
         if computer { resolution = UUID() }
         _ = history?.record(id, before: game)
-        if computer { lastComputerMove = MountainReplay(before: game, tileID: id, difficulty: rival(game.turn)) }
+        if computer { lastComputerMove = MountainReplay(before: game, tileID: id, difficulty: rival(game.turn), rivalProfileID: rosterProfile(game.turn)?.rawValue) }
         lastPoints = game.tiles[id].value
         lastMove = id
         // Model mutation never animates the page layout. Cell, score and flight own their effects.
@@ -1243,6 +1076,7 @@ private struct MountainGameView: View {
         var saved = SavedMountainGame(size: game.size, names: names, computers: computers, difficulty: difficulty, adjustment: matchAdjustment)
         saved.id = savedID; saved.game = game; saved.replay = lastComputerMove
         saved.learning = learning
+        saved.rivalProfileID = roster?.rawValue
         saved.firstDifficulty = computers == [true, true] ? firstDifficulty : nil
         saved.history = history
         saved.recorded = recorded; saved.computerStarted = computerStarted; saved.rolesChanged = rolesChanged
@@ -1257,7 +1091,9 @@ private struct MountainGameView: View {
         resolution = nil; history = MountainHistory(initial: game)
         recorded = false; lastMove = nil; lastPoints = 0; lastComputerMove = nil
         computerStarted = computers.contains(false); rolesChanged = false; matchAdjustment = 0
-        if adaptiveDifficulty, computers.filter({ $0 }).count == 1, let human = computers.firstIndex(of: false), let learningStore {
+        if let roster, computers.contains(true) {
+            learning = nil; difficulty = roster.difficulty
+        } else if adaptiveDifficulty, computers.filter({ $0 }).count == 1, let human = computers.firstIndex(of: false), let learningStore {
             let key = MountainLearningStore.key(name: names[human], size: game.size, seat: human)
             learning = learningStore.begin(key: key)
             difficulty = learningStore.learning(for: key).difficulty
@@ -1337,10 +1173,10 @@ private struct MountainReplayView: View {
                         HStack(spacing: 14) {
                             OpponentPortrait(difficulty: replay.difficulty, size: 64, reaction: stage)
                             VStack(alignment: .leading, spacing: 4) {
-                                Text("\(replay.difficulty.displayName)'s move").font(MountainStyle.display(28))
+                                Text("\(replay.rivalName)'s move").font(MountainStyle.display(28))
                             }
                         }
-                        Text(stage == 0 ? String(localized: "Before the move") : stage == 1 ? String(localized: "Choosing \(replay.before.tiles[replay.tileID].value) points") : String(localized: "\(replay.difficulty.displayName) takes \(replay.before.tiles[replay.tileID].value) points"))
+                        Text(stage == 0 ? String(localized: "Before the move") : stage == 1 ? String(localized: "Choosing \(replay.before.tiles[replay.tileID].value) points") : String(localized: "\(replay.rivalName) takes \(replay.before.tiles[replay.tileID].value) points"))
                             .font(.title3.bold()).multilineTextAlignment(.center)
                         Text("Row player \(shown.scores[0]) · Column player \(shown.scores[1])").monospacedDigit()
                         MountainBoard(game: shown, availableWidth: min(geometry.size.width - 32, 760), lastMove: stage == 2 ? replay.tileID : nil, lastPoints: replay.before.tiles[replay.tileID].value, selected: stage > 0 ? replay.tileID : nil)
@@ -1654,6 +1490,7 @@ private extension View {
 }
 
 private struct MountainSettings: View {
+    @AppStorage(MountainRivalProfile.preferenceKey, store: MountainExperience.defaults) private var rivalProfileID = ""
     @AppStorage("complexity", store: MountainExperience.defaults) private var size = 6
     @AppStorage("boardScrollThreshold", store: MountainExperience.defaults) private var threshold = 7
     @AppStorage("showStatusBar", store: MountainExperience.defaults) private var statusBar = false
@@ -1682,6 +1519,18 @@ private struct MountainSettings: View {
                         }
                     }
 #endif
+                    group("Computer opponents") {
+                        row("person.crop.circle", tint: MountainStyle.mint, "Opponent for new games",
+                            detail: "Classic keeps your current difficulty settings.") {
+                            Picker("Opponent for new games", selection: $rivalProfileID) {
+                                Text("Classic").tag("")
+                                ForEach(MountainRivalProfile.allCases) { profile in
+                                    Label("\(profile.name) · \(profile.difficulty.title)", systemImage: profile.symbol)
+                                        .tag(profile.rawValue)
+                                }
+                            }.accessibilityIdentifier("new-game-rival-profile")
+                        }
+                    }
                     group("Board") {
                         row("square.grid.3x3.fill", tint: MountainStyle.gold, "Board size", detail: "Applies to your next game.") { EmptyView() } trailing: {
                             MountainCounter(title: "Board size", value: $size, range: 4...14).accessibilityIdentifier("board-size-setting")

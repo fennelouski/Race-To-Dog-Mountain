@@ -94,6 +94,9 @@ private struct MountainPlayerEdges: Shape {
 }
 
 private struct MountainTileButton: ButtonStyle {
+#if os(tvOS)
+    @Environment(\.isFocused) private var focused
+#endif
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @AppStorage("animationsEnabled", store: MountainExperience.defaults) private var animationsEnabled = true
     private var reduceMotion: Bool { systemReduceMotion || !animationsEnabled }
@@ -105,6 +108,11 @@ private struct MountainTileButton: ButtonStyle {
                     .padding(configuration.isPressed ? 3 : -6)
                     .opacity(configuration.isPressed && !reduceMotion ? 0.9 : 0)
             }
+#if os(tvOS)
+            .overlay {
+                RoundedRectangle(cornerRadius: 12).strokeBorder(focused ? MountainStyle.cream : .clear, lineWidth: 5)
+            }
+#endif
             .brightness(configuration.isPressed ? 0.08 : 0)
             .scaleEffect(configuration.isPressed && !reduceMotion ? 0.88 : 1)
             .animation(reduceMotion ? nil : .spring(response: 0.22, dampingFraction: 0.6), value: configuration.isPressed)
@@ -377,6 +385,7 @@ struct MountainScoreNumber: View, Animatable {
 }
 
 /// The connected display is a presentation surface; this view cannot play a move or create an AI task.
+#if !os(tvOS)
 struct MountainExternalPresentation: View {
     @Environment(\.accessibilityReduceMotion) private var systemReduceMotion
     @AppStorage("animationsEnabled", store: MountainExperience.defaults) private var animationsEnabled = true
@@ -489,6 +498,8 @@ struct MountainExternalPresentation: View {
             .accessibilityElement(children: .ignore).accessibilityLabel(MountainSpeech.player(snapshot.names[player], points: snapshot.game.scores[player], seat: player) + " " + (snapshot.game.isOver ? String(localized: "Game over") : snapshot.game.turn == player ? String(localized: "Your turn") : String(localized: "Waiting")))
     }
 }
+
+#endif
 
 /// Spoken score-card phrases built from whole localized sentences.
 enum MountainSpeech {

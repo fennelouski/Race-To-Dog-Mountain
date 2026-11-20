@@ -10,12 +10,14 @@ struct TVSave: Codable {
     var history: [MountainGame]
     var difficulty: Int
     var local: Bool
+    var rivalProfileID: String? = nil
 }
 
 private enum TVPage { case home, player, size, help, board }
 private enum TVFocus: Hashable {
     case play, resume, player, size, help, rival(Int), local, boardSize(Int)
-    case tile(Int), waiting, newGame, previousHelp, nextHelp, doneHelp, stay, leave
+    case roster(MountainRivalProfile)
+    case tile(Int), waiting, newGame, stay, leave
 }
 private enum TVMarker: Hashable { case tile(Int), score(Int) }
 private struct TVMarkers: PreferenceKey {
@@ -24,11 +26,55 @@ private struct TVMarkers: PreferenceKey {
         value.merge(nextValue(), uniquingKeysWith: { _, new in new })
     }
 }
-private struct TVTurnCue: Equatable {
+private struct TVTurnCue: Identifiable, Equatable {
+    let id = UUID()
     let tile: Int
     let player: Int
     let points: Int
-    var flying = false
+}
+
+private struct TVScoreFlight: View {
+    let cue: TVTurnCue
+    let event: MountainMoveFeedback
+    let from: CGPoint
+    let to: CGPoint
+    @State private var progress = 0.0
+
+    var body: some View {
+        ZStack {
+            MountainMoveVisual(event: event, duration: 0.48, start: from, end: to)
+            TVScoreOrb(cue: cue, from: from, to: to, progress: progress)
+        }
+        .onAppear { withAnimation(.linear(duration: 0.48)) { progress = 1 } }
+        .allowsHitTesting(false).accessibilityHidden(true)
+    }
+}
+
+private struct TVScoreOrb: View, Animatable {
+    let cue: TVTurnCue
+    let from: CGPoint
+    let to: CGPoint
+    var progress: Double
+    var animatableData: Double { get { progress } set { progress = newValue } }
+
+    var body: some View {
+        let distance = progress * progress * (3 - 2 * progress)
+        let point = CGPoint(x: from.x + (to.x - from.x) * distance,
+                            y: from.y + (to.y - from.y) * distance - 52 * sin(.pi * distance))
+        RadialGradient(colors: [MountainStyle.cream, MountainStyle.player(cue.player), .clear],
+                           center: .center, startRadius: 2, endRadius: 39)
+                .frame(width: 80, height: 80)
+                .overlay {
+                    Text(cue.points > 0 ? "+" + cue.points.formatted() : cue.points.formatted())
+                        .font(.system(size: 33, weight: .heavy, design: .rounded)).monospacedDigit()
+                        .padding(.horizontal, 11).padding(.vertical, 4)
+                        .foregroundStyle(MountainStyle.ink)
+                        .background(MountainStyle.cream, in: Capsule())
+                }
+                .scaleEffect(1 - 0.30 * progress)
+                .opacity(progress < 0.76 ? 1 : max(0, (1 - progress) / 0.24))
+                .position(point)
+    }
 }
 
 /// The shared title renderer uses the supplied width to scale both words, not its height.
@@ -72,12 +118,18 @@ private struct MountainTVHome: View {
     @State private var difficulty = 5
     @State private var local = false
     @State private var gameDifficulty = 5
+    @State private var selectedProfile: MountainRivalProfile?
+    @State private var gameProfile: MountainRivalProfile?
     @State private var gameLocal = false
     @State private var size = 6
     @State private var savedGame = false
     @State private var leave = false
-    @State private var slide = 0
+    @State private var helpStep = 0
+    @State private var helpPresentation = 0
     @State private var cue: TVTurnCue?
+    @State private var flights: [TVTurnCue] = []
+    @State private var flightFrames: [UUID: (CGPoint, CGPoint)] = [:]
+    @State private var displayedComputerTile: Int?
     @State private var turnTask: Task<Void, Never>?
     @State private var markers: [TVMarker: CGRect] = [:]
     @FocusState private var focus: TVFocus?
@@ -103,7 +155,7 @@ private struct MountainTVHome: View {
             case .home: landing
             case .player: playerPage
             case .size: sizePage
-            case .help: helpPage
+            case .help: MountainRules(initialStep: helpStep, onPlay: goBack).id(helpPresentation)
             case .board: board.disabled(leave).accessibilityHidden(leave)
             }
             if leave { leaveOverlay.zIndex(20) }
@@ -119,22 +171,37 @@ private struct MountainTVHome: View {
             guard url.scheme == "tallytangletv", url.host == "shelf", url.query == nil, url.fragment == nil,
                   page != .board else { return } // Never interrupt or replace a round in progress.
             switch url.path {
-            case "/pick": slide = 0; open(.help, focus: .nextHelp)
-            case "/score": slide = 2; open(.help, focus: .doneHelp)
+            case "/pick": openHelp()
+            case "/score": openHelp(at: MountainTutorial.lastStep)
             case "/together": open(.player, focus: .local)
             default: break
             }
         }
-        .onDisappear { turnTask?.cancel(); cue = nil }
-        .onChange(of: phase) { _, newPhase in if newPhase != .active && page == .board { persist() } }
-        .task(id: "\(game.moves)-\(page)-\(phase)-\(leave)-\(cue != nil)") {
-            guard page == .board, phase == .active, !leave, cue == nil, !gameLocal,
+        .onDisappear(perform: clearMoveFeedback)
+        .onChange(of: canAnimate) { _, enabled in
+            if !enabled {
+                flights.removeAll(); flightFrames.removeAll()
+                if game.isOver && !leave { focusBoard() }
+            }
+        }
+        .onChange(of: phase) { _, newPhase in
+            if newPhase != .active && page == .board { clearMoveFeedback(); persist() }
+        }
+        .task(id: "\(game.moves)-\(page)-\(phase)-\(leave)") {
+            guard page == .board, phase == .active, !leave, !gameLocal,
                   !game.isOver, game.turn == 1, showcase == nil else { return }
             let snapshot = game
-            let level = rival
+            let level = rival, profile = gameProfile
             do { try await Task.sleep(for: .milliseconds(580)) } catch { return }
-            let thinking = Task.detached(priority: .userInitiated) { snapshot.computerMove(difficulty: level) }
-            let selected = await thinking.value
+            let thinking = Task.detached(priority: .userInitiated) {
+                if let profile { return snapshot.computerMove(profile: profile) }
+                return snapshot.computerMove(difficulty: level)
+            }
+            let selected = await withTaskCancellationHandler {
+                await thinking.value
+            } onCancel: {
+                thinking.cancel()
+            }
             guard !Task.isCancelled, page == .board, phase == .active, !leave,
                   game.moves == snapshot.moves, game.turn == 1, let selected else { return }
             showMove(selected)
@@ -152,8 +219,7 @@ private struct MountainTVHome: View {
                     action("Keep Playing", icon: "play.fill", key: .stay, strong: true) { cancelLeave() }
                     action("Leave Game", icon: "door.left.hand.open", key: .leave) {
                         persist()
-                        turnTask?.cancel()
-                        cue = nil
+                        clearMoveFeedback()
                         leave = false
                         open(.home, focus: .resume)
                     }
@@ -183,7 +249,7 @@ private struct MountainTVHome: View {
                     open(.player, focus: local ? .local : .rival(difficulty))
                 }
                 action("Board Size", icon: "square.grid.3x3", key: .size) { open(.size, focus: .boardSize(size)) }
-                action("How to Play", icon: "questionmark.circle", key: .help) { slide = 0; open(.help, focus: .nextHelp) }
+                action("How to Play", icon: "questionmark.circle", key: .help) { openHelp() }
             }
             .padding(.vertical, 21)
             .padding(.horizontal, 26)
@@ -202,13 +268,14 @@ private struct MountainTVHome: View {
                     LazyHStack(alignment: .center, spacing: 24) {
                         playerCard(nil)
                         ForEach(ComputerDifficulty.allCases) { playerCard($0) }
+                        ForEach(MountainRivalProfile.allCases) { playerCard($0.difficulty, profile: $0) }
                     }
                     .padding(.horizontal, 28)
                     .padding(.vertical, 22)
                 }
                 .scrollClipDisabled()
                 .onAppear {
-                    let target: TVFocus = local ? .local : .rival(difficulty)
+                    let target = playerFocus
                     scroll.scrollTo(target, anchor: .center)
                     focus = target
                 }
@@ -216,22 +283,28 @@ private struct MountainTVHome: View {
         }
         .padding(.horizontal, 36)
         .padding(.vertical, 28)
-        .defaultFocus($focus, local ? .local : .rival(difficulty))
+        .defaultFocus($focus, playerFocus)
     }
 
-    private func playerCard(_ opponent: ComputerDifficulty?) -> some View {
-        let key = opponent.map { TVFocus.rival($0.rawValue) } ?? .local
-        let selected = opponent.map { !local && $0.rawValue == difficulty } ?? local
+    private var playerFocus: TVFocus { local ? .local : (selectedProfile.map(TVFocus.roster) ?? .rival(difficulty)) }
+
+    private func playerCard(_ opponent: ComputerDifficulty?, profile: MountainRivalProfile? = nil) -> some View {
+        let key = profile.map(TVFocus.roster) ?? opponent.map { TVFocus.rival($0.rawValue) } ?? .local
+        let selected = opponent.map { !local && $0.rawValue == difficulty && selectedProfile == profile } ?? local
         let color = opponent.map { difficultyColor($0.rawValue) } ?? MountainStyle.mint
         return Button {
             local = opponent == nil
+            selectedProfile = profile
+            defaults.set(profile?.rawValue, forKey: "tv.rivalProfile.v1")
             if let opponent { difficulty = opponent.rawValue }
             defaults.set(local, forKey: "tv.local")
             defaults.set(difficulty, forKey: "tv.difficulty")
             open(.home, focus: .player)
         } label: {
             VStack(alignment: .leading, spacing: 13) {
-                if let opponent {
+                if let profile {
+                    rosterPortrait(profile, side: 240)
+                } else if let opponent {
                     portrait(opponent, side: 240)
                 } else {
                     Image(systemName: "person.2.fill").font(.system(size: 79, weight: .semibold))
@@ -241,7 +314,7 @@ private struct MountainTVHome: View {
                         .accessibilityHidden(true)
                 }
                 HStack(spacing: 8) {
-                    if let opponent { Text(verbatim: opponent.name) } else { Text("Pass & Play") }
+                    if let opponent { Text(verbatim: profile?.name ?? opponent.name) } else { Text("Pass & Play") }
                     Spacer(minLength: 2)
                     if selected { Image(systemName: "checkmark.circle.fill").foregroundStyle(MountainStyle.mint).accessibilityHidden(true) }
                 }
@@ -253,7 +326,7 @@ private struct MountainTVHome: View {
                         Circle().fill(color).overlay(Circle().strokeBorder(.white.opacity(0.66), lineWidth: 1.5))
                             .frame(width: 16, height: 16)
                     }
-                    Text(verbatim: opponent.detail)
+                    Text(verbatim: profile == nil ? opponent.detail : String(localized: "Computer opponent"))
                         .font(.system(size: 19, weight: .medium))
                         .foregroundStyle(MountainStyle.cream.opacity(0.84))
                         .lineLimit(2)
@@ -278,7 +351,7 @@ private struct MountainTVHome: View {
         .focusEffectDisabled()
         .focused($focus, equals: key)
         .id(key)
-        .accessibilityIdentifier(opponent.map { "tv.rival.\($0.rawValue)" } ?? "tv.local")
+        .accessibilityIdentifier(profile.map { "tv.roster.\($0.rawValue)" } ?? opponent.map { "tv.rival.\($0.rawValue)" } ?? "tv.local")
         .accessibilityAddTraits(selected ? [.isSelected] : [])
     }
 
@@ -321,49 +394,6 @@ private struct MountainTVHome: View {
         .defaultFocus($focus, .boardSize(size))
     }
 
-    private var helpPage: some View {
-        VStack(alignment: .leading, spacing: 20) {
-            sectionTitle("How to Play", back: true)
-            HStack(spacing: 65) {
-                Image("Tutorial-\(slide + 1)")
-                    .resizable().scaledToFit()
-                    .clipShape(RoundedRectangle(cornerRadius: 24))
-                    .frame(maxWidth: 730, maxHeight: 565)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 22) {
-                    Text("\(slide + 1) of 3").font(.system(size: 24, weight: .semibold, design: .monospaced))
-                        .foregroundStyle(MountainStyle.mint)
-                    switch slide {
-                    case 0:
-                        Text("Pick from the row").font(MountainStyle.display(61))
-                        Text("Choose a gold tile. Its number goes to your score.")
-                    case 1:
-                        Text("Then play the column").font(MountainStyle.display(61))
-                        Text("The tile you pick opens its column for the second player.")
-                    default:
-                        Text("No moves left?").font(MountainStyle.display(61))
-                        Text("The game ends when the next player has no legal tile. The higher score wins.")
-                    }
-                    HStack(spacing: 16) {
-                        action("Previous", icon: "chevron.left", key: .previousHelp) { changeSlide(-1) }
-                            .disabled(slide == 0)
-                        if slide < 2 {
-                            action("Next", icon: "chevron.right", key: .nextHelp, strong: true) { changeSlide(1) }
-                        } else {
-                            action("Done", icon: "checkmark", key: .doneHelp, strong: true) { goBack() }
-                        }
-                    }
-                    .padding(.top, 14)
-                }
-                .font(.system(size: 29))
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .frame(maxHeight: .infinity)
-        }
-        .padding(.horizontal, 36).padding(.vertical, 25)
-        .defaultFocus($focus, slide == 2 ? .doneHelp : .nextHelp)
-    }
-
     private func sectionTitle(_ name: LocalizedStringKey, back: Bool) -> some View {
         HStack(alignment: .firstTextBaseline) {
             Text(name).font(MountainStyle.display(66)).accessibilityAddTraits(.isHeader)
@@ -386,7 +416,7 @@ private struct MountainTVHome: View {
                         .focusable(!gameLocal && game.turn == 1 && !game.isOver)
                         .focused($focus, equals: .waiting)
                         .accessibilityIdentifier("tv.status")
-                    if game.isOver && cue == nil {
+                    if game.isOver && flights.isEmpty {
                         Text("Small numbers show turn order.")
                             .font(.system(size: 23)).foregroundStyle(MountainStyle.cream.opacity(0.85))
                         action("New Game", icon: "plus", key: .newGame, strong: true) { start(usingCurrentPlayers: true) }
@@ -400,20 +430,18 @@ private struct MountainTVHome: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .padding(.horizontal, 15).padding(.vertical, 7)
-        .defaultFocus($focus, game.isOver ? .newGame : !gameLocal && game.turn == 1 ? .waiting : game.legalMoves.first.map(TVFocus.tile) ?? .newGame)
+        .defaultFocus($focus, game.isOver ? .newGame : !gameLocal && game.turn == 1 ? .waiting : preferredTile(near: previousTile).map(TVFocus.tile) ?? .newGame)
     }
 
     @ViewBuilder private var turnMessage: some View {
-        if let cue {
-            if cue.player == 1 && !gameLocal {
-                Label { Text("\(rival.name) picks \(cue.points)") } icon: { Image(systemName: "sparkle") }
-                    .foregroundStyle(MountainStyle.mint)
-            } else { Text("+\(cue.points) points") }
-        } else if game.isOver {
+        if game.isOver {
             if game.scores[0] == game.scores[1] { Text("Tie game") }
             else { Text("\(playerName(game.scores[0] > game.scores[1] ? 0 : 1)) wins") }
         } else if !gameLocal && game.turn == 1 {
-            Text("\(rival.name) is thinking")
+            if let displayedComputerTile {
+                Label { Text("\(rival.name) picks \(game.tiles[displayedComputerTile].value)") } icon: { Image(systemName: "sparkle") }
+                    .foregroundStyle(MountainStyle.mint)
+            } else { Text("\(rival.name) is thinking") }
         } else {
             Text(game.turn == 0 ? "Pick from the gold row" : "Pick from the mint column")
         }
@@ -423,7 +451,8 @@ private struct MountainTVHome: View {
         HStack(spacing: 14) {
             Group {
                 if seat == 1 && !gameLocal {
-                    portrait(rival, side: 70)
+                    if let gameProfile { rosterPortrait(gameProfile, side: 70) }
+                    else { portrait(rival, side: 70) }
                 } else {
                     Image(systemName: seat == 0 ? "circle.fill" : "diamond.fill")
                         .font(.system(size: 31, weight: .bold)).frame(width: 70, height: 70)
@@ -449,16 +478,26 @@ private struct MountainTVHome: View {
         let cell = (side - CGFloat(game.size - 1) * gap) / CGFloat(game.size)
         // A flat stack (no separate row/column stacks) gives zIndex one shared paint order.
         return ZStack(alignment: .topLeading) {
+            if !game.isOver {
+                let row = game.turn == 0
+                let lane = CGFloat(row ? game.row : game.column) * (cell + gap)
+                RoundedRectangle(cornerRadius: min(18, cell * 0.18))
+                    .fill(seatColor(game.turn).opacity(0.15))
+                    .frame(width: row ? side : cell, height: row ? cell : side)
+                    .offset(x: row ? 0 : lane, y: row ? lane : 0)
+                    .animation(canAnimate ? .easeInOut(duration: 0.7) : nil, value: game.moves)
+                    .allowsHitTesting(false).accessibilityHidden(true)
+            }
             ForEach(game.tiles) { tile in
                 let key = TVFocus.tile(tile.id)
-                let raised = focus == key || cue?.tile == tile.id
+                let raised = focus == key || displayedComputerTile == tile.id
                 let x = CGFloat(tile.id % game.size) * (cell + gap)
                 let y = CGFloat(tile.id / game.size) * (cell + gap)
                 let legal = game.canPlay(tile.id) && (gameLocal || game.turn == 0) && !game.isOver
                 Group {
                     if legal {
                         Button {
-                            guard cue == nil, gameLocal || game.turn == 0 else { return }
+                            guard !leave, gameLocal || game.turn == 0 else { return }
                             showMove(tile.id)
                         } label: {
                             tileFace(tile, cell: cell, focused: focus == key)
@@ -485,8 +524,10 @@ private struct MountainTVHome: View {
     private func tileFace(_ tile: MountainGame.Tile, cell: CGFloat, focused: Bool) -> some View {
         let claim = claims[tile.id]
         let active = game.canPlay(tile.id)
-        let picked = cue?.tile == tile.id
-        let color = picked ? seatColor(cue?.player ?? game.turn) : game.isOver && claim != nil ? seatColor(claim?.player ?? 0) : active ? seatColor(game.turn) : MountainStyle.ink.opacity(0.84)
+        let picked = displayedComputerTile == tile.id
+        let isLast = !game.isOver && claim?.turn == game.moves
+        let lastPoints = isLast ? history.last?.tiles[tile.id].value : nil
+        let color = picked ? seatColor(game.turn) : game.isOver && claim != nil ? seatColor(claim?.player ?? 0) : active ? seatColor(game.turn) : MountainStyle.ink.opacity(0.84)
         let bright = picked || (game.isOver && claim != nil) || active
         return ZStack(alignment: .bottomTrailing) {
             RoundedRectangle(cornerRadius: min(15, cell * 0.16)).fill(color)
@@ -494,8 +535,13 @@ private struct MountainTVHome: View {
                 if game.isOver, let claim {
                     Image(systemName: claim.player == 0 ? "circle.fill" : "diamond.fill")
                         .font(.system(size: min(25, cell * 0.26), weight: .bold))
-                } else if let value = picked ? cue?.points : (tile.value > 0 ? tile.value : nil) {
-                    Text(value, format: .number)
+                } else if let lastPoints {
+                    Text(lastPoints > 0 ? "+" + lastPoints.formatted() : lastPoints.formatted())
+                        .font(.system(size: min(35, cell * 0.34), weight: .semibold, design: .rounded).monospacedDigit())
+                        .foregroundStyle(MountainStyle.cream.opacity(0.67))
+                        .transition(.opacity)
+                } else if tile.value > 0 {
+                    Text(tile.value, format: .number)
                         .font(.system(size: min(43, cell * 0.39), weight: .bold, design: .rounded).monospacedDigit())
                 }
             }
@@ -509,28 +555,41 @@ private struct MountainTVHome: View {
             }
         }
         .frame(width: cell, height: cell)
+        .animation(canAnimate ? .easeInOut(duration: 0.7) : nil, value: active)
+        .animation(canAnimate ? .easeInOut(duration: 0.34) : nil, value: lastPoints)
+        .animation(canAnimate ? .easeOut(duration: 0.18) : nil, value: picked)
         .overlay(RoundedRectangle(cornerRadius: min(15, cell * 0.16)).strokeBorder(focused || picked ? MountainStyle.cream : .white.opacity(0.08), lineWidth: focused || picked ? 3 : 1))
     }
 
     private func tileLabel(_ tile: MountainGame.Tile) -> Text {
         if game.isOver, let claim = claims[tile.id] {
             Text("Row \(tile.id / game.size + 1), column \(tile.id % game.size + 1), \(playerName(claim.player)), turn \(claim.turn)")
+        } else if let claim = claims[tile.id], claim.turn == game.moves, let previous = history.last {
+            Text("Row \(tile.id / game.size + 1), column \(tile.id % game.size + 1), previous move: \(previous.tiles[tile.id].value) points")
         } else {
             Text(verbatim: String(format: String(localized: "Row %lld, column %lld, %lld points"), locale: .current, Int64(tile.id / game.size + 1), Int64(tile.id % game.size + 1), Int64(tile.value)))
         }
     }
 
     @ViewBuilder private var flight: some View {
-        if canAnimate, let cue, let from = markers[.tile(cue.tile)], let to = markers[.score(cue.player)] {
-            Text("+\(cue.points)")
-                .font(.system(size: 40, weight: .heavy, design: .rounded))
-                .padding(.horizontal, 15).padding(.vertical, 7)
-                .foregroundStyle(MountainStyle.ink)
-                .background(seatColor(cue.player), in: Capsule())
-                .shadow(color: .black.opacity(0.5), radius: 8)
-                .scaleEffect(cue.flying ? 0.76 : 1)
-                .position(x: cue.flying ? to.midX + 22 : from.midX, y: cue.flying ? to.midY - 20 : from.midY)
-                .allowsHitTesting(false).accessibilityHidden(true)
+        if canAnimate {
+            ZStack {
+                ForEach(flights) { flight in
+                    if let (from, to) = flightFrames[flight.id] {
+                        TVScoreFlight(cue: flight,
+                                      event: MountainMoveFeedback(id: 0, tile: flight.tile, player: flight.player,
+                                                                  points: flight.points, maximum: game.size * game.size),
+                                      from: from, to: to)
+                            .task(id: flight.id) {
+                                do { try await Task.sleep(for: .milliseconds(550)) } catch { return }
+                                flights.removeAll { $0.id == flight.id }
+                                flightFrames.removeValue(forKey: flight.id)
+                                if game.isOver && flights.isEmpty && !leave { focusBoard() }
+                            }
+                    }
+                }
+            }
+            .allowsHitTesting(false).accessibilityHidden(true)
         }
     }
 
@@ -558,6 +617,15 @@ private struct MountainTVHome: View {
         .accessibilityHidden(true)
     }
 
+    private func rosterPortrait(_ profile: MountainRivalProfile, side: CGFloat) -> some View {
+        Image(systemName: profile.symbol)
+            .font(.system(size: side * 0.43, weight: .semibold))
+            .foregroundStyle(MountainStyle.cream)
+            .frame(width: side, height: side)
+            .background(difficultyColor(profile.difficulty.rawValue).opacity(0.6), in: RoundedRectangle(cornerRadius: min(22, side * 0.14)))
+            .accessibilityHidden(true)
+    }
+
     private func difficultyColor(_ level: Int) -> Color {
         if level == 17 { return .black }
         let t = Double(level) / 16
@@ -567,7 +635,7 @@ private struct MountainTVHome: View {
     }
 
     private func playerName(_ seat: Int) -> String {
-        seat == 0 ? String(localized: "Player 1") : gameLocal ? String(localized: "Player 2") : rival.name
+        seat == 0 ? String(localized: "Player 1") : gameLocal ? String(localized: "Player 2") : (gameProfile?.name ?? rival.name)
     }
 
     private func seatColor(_ seat: Int) -> Color { seat == 0 ? MountainStyle.gold : MountainStyle.mint }
@@ -602,19 +670,20 @@ private struct MountainTVHome: View {
         case .size: open(.home, focus: .size)
         case .help: open(.home, focus: .help)
         case .board:
-            if game.isOver { persist(); open(.home, focus: .play) }
-            else { leave = true; focus = .stay }
+            if game.isOver { persist(); clearMoveFeedback(); open(.home, focus: .play) }
+            else { clearMoveFeedback(); leave = true; focus = .stay }
         }
     }
 
-    private func changeSlide(_ offset: Int) {
-        slide = min(2, max(0, slide + offset))
-        focus = slide == 2 ? .doneHelp : .nextHelp
+    private func openHelp(at step: Int = 0) {
+        helpStep = step
+        helpPresentation += 1
+        open(.help, focus: nil)
     }
 
     private func start(usingCurrentPlayers: Bool = false) {
-        turnTask?.cancel(); cue = nil
-        if !usingCurrentPlayers { gameDifficulty = difficulty; gameLocal = local }
+        clearMoveFeedback()
+        if !usingCurrentPlayers { gameDifficulty = difficulty; gameLocal = local; gameProfile = local ? nil : selectedProfile }
         game = MountainGame(size: size); history = []; claims = [:]; page = .board
         persist(); focusBoard()
     }
@@ -624,45 +693,85 @@ private struct MountainTVHome: View {
         page = .board; focusBoard()
     }
 
-    private func showMove(_ id: Int) {
-        guard cue == nil, game.canPlay(id) else { return }
-        let player = game.turn
-        let sizeBefore = game.size
-        let turnBefore = game.moves
-        cue = TVTurnCue(tile: id, player: player, points: game.tiles[id].value)
+    private func clearMoveFeedback() {
         turnTask?.cancel()
+        turnTask = nil
+        cue = nil
+        displayedComputerTile = nil
+        flights.removeAll()
+        flightFrames.removeAll()
+    }
+
+    private func showMove(_ id: Int) {
+        guard !leave, phase == .active, game.canPlay(id) else { return }
+        let move = TVTurnCue(tile: id, player: game.turn, points: game.tiles[id].value)
+        let turnBefore = game.moves
+        if gameLocal || move.player == 0 {
+            // Accepted remote input mutates the board immediately. Presentation
+            // never delays the next legal move or changes focus out from under it.
+            commitMove(move, after: turnBefore)
+            return
+        }
+        guard cue == nil else { return }
+        cue = move
+        displayedComputerTile = id
         turnTask = Task { @MainActor in
-            // Hold the CPU's actual chosen tile before points move, including with Reduce Motion.
-            if !gameLocal && player == 1 {
-                do { try await Task.sleep(for: .milliseconds(300)) } catch { return }
-            } else if canAnimate {
-                // Give the points pill a display frame at its origin before starting the flight.
-                do { try await Task.sleep(for: .milliseconds(35)) } catch { return }
-            }
-            guard !Task.isCancelled, page == .board, game.size == sizeBefore, game.moves == turnBefore else { return }
-            if canAnimate {
-                withAnimation(.easeInOut(duration: 0.33)) { cue?.flying = true }
-                do { try await Task.sleep(for: .milliseconds(360)) } catch { return }
-            }
-            guard !Task.isCancelled, page == .board, game.moves == turnBefore, game.canPlay(id) else { return }
-            history.append(game)
-            game.play(id)
-            claims[id] = TVClaim(player: player, turn: game.moves)
+            // The CPU's actual choice is visible before the board changes.
+            // Reduce Motion keeps this static acknowledgment, not the movement.
+            do { try await Task.sleep(for: .milliseconds(300)) } catch { return }
+            guard !Task.isCancelled, cue?.id == move.id, page == .board,
+                  phase == .active, !leave else { return }
             cue = nil
-            persist()
-            focusBoard()
+            displayedComputerTile = nil
+            turnTask = nil
+            commitMove(move, after: turnBefore)
         }
     }
 
-    private func focusBoard() {
+    private func commitMove(_ move: TVTurnCue, after turnBefore: Int) {
+        guard page == .board, game.moves == turnBefore, game.turn == move.player,
+              game.canPlay(move.tile) else { return }
+        let from = markers[.tile(move.tile)], to = markers[.score(move.player)]
+        let previous = game
+        guard game.play(move.tile) else { return }
+        history.append(previous)
+        claims[move.tile] = TVClaim(player: move.player, turn: game.moves)
+        if canAnimate, let from, let to {
+            if flights.count >= MountainMoveFeedback.maximumActive, let old = flights.first {
+                flights.removeFirst()
+                flightFrames.removeValue(forKey: old.id)
+            }
+            flightFrames[move.id] = (CGPoint(x: from.midX, y: from.midY), CGPoint(x: to.midX + 22, y: to.midY - 20))
+            flights.append(move)
+        }
+        persist()
+        if !leave && (!game.isOver || flights.isEmpty) { focusBoard(near: move.tile) }
+    }
+
+    private func focusBoard(near previous: Int? = nil) {
         if game.isOver { focus = .newGame }
-        else if gameLocal || game.turn == 0 { focus = game.legalMoves.first.map(TVFocus.tile) }
-        else { focus = .waiting }
+        else if gameLocal || game.turn == 0 {
+            focus = preferredTile(near: previous ?? previousTile).map(TVFocus.tile)
+        } else { focus = .waiting }
+    }
+
+    private func preferredTile(near previous: Int?) -> Int? {
+        let legal = game.legalMoves
+        guard let tile = previous else { return legal.first }
+        return legal.min { a, b in
+            let da = abs(a / game.size - tile / game.size) + abs(a % game.size - tile % game.size)
+            let db = abs(b / game.size - tile / game.size) + abs(b % game.size - tile % game.size)
+            return da == db ? a < b : da < db
+        }
+    }
+
+    private var previousTile: Int? {
+        claims.first(where: { $0.value.turn == game.moves })?.key
     }
 
     private func persist() {
         guard showcase == nil, page == .board,
-              let data = try? JSONEncoder().encode(TVSave(game: game, history: history, difficulty: gameDifficulty, local: gameLocal)) else { return }
+              let data = try? JSONEncoder().encode(TVSave(game: game, history: history, difficulty: gameDifficulty, local: gameLocal, rivalProfileID: gameProfile?.rawValue)) else { return }
         defaults.set(data, forKey: "tv.game.v1")
         savedGame = true
     }
@@ -671,12 +780,14 @@ private struct MountainTVHome: View {
         size = min(MountainGame.maximumBoardSize, max(4, defaults.object(forKey: "tv.size") as? Int ?? 6))
         difficulty = min(17, max(0, defaults.object(forKey: "tv.difficulty") as? Int ?? 5))
         local = defaults.bool(forKey: "tv.local")
+        selectedProfile = defaults.string(forKey: "tv.rivalProfile.v1").flatMap(MountainRivalProfile.init(rawValue:))
         if let n = showcase { stage(n); return }
         if let data = defaults.data(forKey: "tv.game.v1") {
             if let saved = try? JSONDecoder().decode(TVSave.self, from: data), saved.game.isValid,
                saved.history.count == saved.game.moves, saved.history.allSatisfy(\.isValid) {
                 game = saved.game; history = saved.history
                 gameDifficulty = min(17, max(0, saved.difficulty)); gameLocal = saved.local
+                gameProfile = saved.rivalProfileID.flatMap(MountainRivalProfile.init(rawValue:))
                 claims = TVClaim.reconstruct(history: history, final: game)
                 savedGame = true
             } else {
@@ -692,7 +803,7 @@ private struct MountainTVHome: View {
             open(number == 2 ? .player : .size, focus: number == 2 ? .rival(difficulty) : .boardSize(size))
             return
         }
-        if number == 3 { open(.help, focus: .nextHelp); return }
+        if number == 3 { openHelp(); return }
         size = [4,5,6,7,8][number % 5]; gameDifficulty = number % 18; gameLocal = number % 7 == 0
         var rng = TVSeed(state: UInt64(number + 101))
         game = MountainGame(size: size, values: Array(1...(size * size)).shuffled(using: &rng), startingLine: number % size)
