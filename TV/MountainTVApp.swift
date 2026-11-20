@@ -70,6 +70,7 @@ private struct TVScoreOrb: View, Animatable {
                         .padding(.horizontal, 11).padding(.vertical, 4)
                         .foregroundStyle(MountainStyle.ink)
                         .background(MountainStyle.cream, in: Capsule())
+                        .fixedSize(horizontal: true, vertical: true)
                 }
                 .scaleEffect(1 - 0.30 * progress)
                 .opacity(progress < 0.76 ? 1 : max(0, (1 - progress) / 0.24))
@@ -112,6 +113,7 @@ private struct MountainTVHome: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var page: TVPage = .home
     @State private var homeFocus: TVFocus = .play
+    @State private var playerEntryFocus: TVFocus = .rival(5)
     @State private var game = MountainGame(size: 6)
     @State private var history: [MountainGame] = []
     @State private var claims: [Int: TVClaim] = [:]
@@ -279,7 +281,7 @@ private struct MountainTVHome: View {
                 }
                 .scrollClipDisabled()
                 .onAppear {
-                    let target = playerFocus
+                    let target = playerEntryFocus
                     scroll.scrollTo(target, anchor: .center)
                     focus = target
                 }
@@ -287,7 +289,7 @@ private struct MountainTVHome: View {
         }
         .padding(.horizontal, 36)
         .padding(.vertical, 28)
-        .defaultFocus($focus, playerFocus)
+        .defaultFocus($focus, playerEntryFocus)
     }
 
     private var playerFocus: TVFocus { local ? .local : (selectedProfile.map(TVFocus.roster) ?? .rival(difficulty)) }
@@ -662,6 +664,7 @@ private struct MountainTVHome: View {
 
     private func open(_ destination: TVPage, focus target: TVFocus?) {
         if destination == .home { homeFocus = target ?? .play }
+        if destination == .player { playerEntryFocus = target ?? playerFocus }
         page = destination
         focus = target
     }
