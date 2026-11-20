@@ -1,0 +1,22 @@
+name: TallyRemoteQA
+options:
+  deploymentTarget:
+    tvOS: '17.0'
+targets:
+  TallyRemoteQA:
+    type: bundle.ui-testing
+    platform: tvOS
+    sources: [TallyRemoteTests.swift]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nathanfennel.tally.remoteqa
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: '5.0'
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  TallyRemoteQA:
+    build:
+      targets:
+        TallyRemoteQA: all
+    test:
+      targets: [TallyRemoteQA]
