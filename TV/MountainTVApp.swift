@@ -135,7 +135,7 @@ private struct MountainTVHome: View {
     @FocusState private var focus: TVFocus?
     private let defaults = MountainExperience.defaults
     private let space = "TV game stage"
-    private var canAnimate: Bool { !reduceMotion && (defaults.object(forKey: "animationsEnabled") as? Bool ?? true) }
+    private var canAnimate: Bool { !reduceMotion && (defaults.object(forKey: "animationsEnabled") == nil || defaults.bool(forKey: "animationsEnabled")) }
     private var rival: ComputerDifficulty { ComputerDifficulty(rawValue: gameDifficulty) ?? .level6 }
 
     private var showcase: Int? {
@@ -246,7 +246,7 @@ private struct MountainTVHome: View {
                 action("Continue", icon: "arrow.right.circle", key: .resume) { resume() }
                     .disabled(!savedGame)
                 action("Player", icon: "person.crop.circle", key: .player) {
-                    open(.player, focus: local ? .local : .rival(difficulty))
+                    open(.player, focus: playerFocus)
                 }
                 action("Board Size", icon: "square.grid.3x3", key: .size) { open(.size, focus: .boardSize(size)) }
                 action("How to Play", icon: "questionmark.circle", key: .help) { openHelp() }
@@ -267,8 +267,12 @@ private struct MountainTVHome: View {
                 ScrollView(.horizontal) {
                     LazyHStack(alignment: .center, spacing: 24) {
                         playerCard(nil)
-                        ForEach(ComputerDifficulty.allCases) { playerCard($0) }
-                        ForEach(MountainRivalProfile.allCases) { playerCard($0.difficulty, profile: $0) }
+                        ForEach(ComputerDifficulty.allCases) { opponent in
+                            playerCard(opponent)
+                            if let profile = MountainRivalProfile.allCases.first(where: { $0.difficulty == opponent }) {
+                                playerCard(opponent, profile: profile)
+                            }
+                        }
                     }
                     .padding(.horizontal, 28)
                     .padding(.vertical, 22)
@@ -326,7 +330,7 @@ private struct MountainTVHome: View {
                         Circle().fill(color).overlay(Circle().strokeBorder(.white.opacity(0.66), lineWidth: 1.5))
                             .frame(width: 16, height: 16)
                     }
-                    Text(verbatim: profile == nil ? opponent.detail : String(localized: "Computer opponent"))
+                    Text(verbatim: profile?.detail ?? opponent.detail)
                         .font(.system(size: 19, weight: .medium))
                         .foregroundStyle(MountainStyle.cream.opacity(0.84))
                         .lineLimit(2)
@@ -439,9 +443,9 @@ private struct MountainTVHome: View {
             else { Text("\(playerName(game.scores[0] > game.scores[1] ? 0 : 1)) wins") }
         } else if !gameLocal && game.turn == 1 {
             if let displayedComputerTile {
-                Label { Text("\(rival.name) picks \(game.tiles[displayedComputerTile].value)") } icon: { Image(systemName: "sparkle") }
+                Label { Text("\(playerName(1)) picks \(game.tiles[displayedComputerTile].value)") } icon: { Image(systemName: "sparkle") }
                     .foregroundStyle(MountainStyle.mint)
-            } else { Text("\(rival.name) is thinking") }
+            } else { Text("\(playerName(1)) is thinking") }
         } else {
             Text(game.turn == 0 ? "Pick from the gold row" : "Pick from the mint column")
         }
@@ -777,8 +781,8 @@ private struct MountainTVHome: View {
     }
 
     private func restore() {
-        size = min(MountainGame.maximumBoardSize, max(4, defaults.object(forKey: "tv.size") as? Int ?? 6))
-        difficulty = min(17, max(0, defaults.object(forKey: "tv.difficulty") as? Int ?? 5))
+        size = min(MountainGame.maximumBoardSize, max(4, defaults.object(forKey: "tv.size") == nil ? 6 : defaults.integer(forKey: "tv.size")))
+        difficulty = min(17, max(0, defaults.object(forKey: "tv.difficulty") == nil ? 5 : defaults.integer(forKey: "tv.difficulty")))
         local = defaults.bool(forKey: "tv.local")
         selectedProfile = defaults.string(forKey: "tv.rivalProfile.v1").flatMap(MountainRivalProfile.init(rawValue:))
         if let n = showcase { stage(n); return }

@@ -99,6 +99,26 @@ enum MountainRivalProfile: String, CaseIterable, Codable, Identifiable, Sendable
         }
     }
 
+    var detail: String {
+        switch self {
+        case .bea: String(localized: "Takes the largest number")
+        case .pip: String(localized: "Limits your biggest reply")
+        case .kit: String(localized: "Leaves fewer choices")
+        case .cleo: String(localized: "Leaves low-value replies")
+        case .nell: String(localized: "Prefers steady routes")
+        case .rue: String(localized: "Seeks uneven choices")
+        case .otis: String(localized: "Keeps future routes open")
+        case .tavi: String(localized: "Avoids narrow escape routes")
+        case .zelda: String(localized: "Blocks high-value replies")
+        case .flora: String(localized: "Plans around even choices")
+        case .remy: String(localized: "Leaves a tempting low number")
+        case .ivor: String(localized: "Balances points and control")
+        case .fern: String(localized: "Looks for a winning finish")
+        case .lark: String(localized: "Takes risks when behind")
+        case .rowan: String(localized: "Changes plans with the lead")
+        }
+    }
+
     fileprivate func score(_ f: RivalFeatures) -> Double {
         let v = Double(f.gain), high = Double(f.highest), low = Double(f.lowest)
         let count = Double(f.replies), spread = high - low
