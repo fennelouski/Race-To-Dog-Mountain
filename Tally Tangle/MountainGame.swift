@@ -271,8 +271,15 @@ struct MountainGame: Sendable, Codable {
         }
         let features = moves.map { ($0, evaluate($0)) }
         let safe = features.filter { $0.1.replies != 0 || $0.1.lead >= 0 }
-        let ranked = (safe.isEmpty ? features : safe).map { ($0.0, profile.score($0.1)) }
-            .sorted { $0.1 == $1.1 ? $0.0 < $1.0 : $0.1 > $1.1 }.map { $0.0 }
+        let candidates = safe.isEmpty ? features : safe
+        let scored: [(id: Int, score: Double)] = candidates.map { candidate in
+            (id: candidate.0, score: profile.score(candidate.1))
+        }
+        let ordered = scored.sorted { lhs, rhs in
+            if lhs.score == rhs.score { return lhs.id < rhs.id }
+            return lhs.score > rhs.score
+        }
+        let ranked = ordered.map(\.id)
         guard let best = ranked.first else { return nil }
         let accuracy = min(1, max(0, profile.difficulty.accuracy + Double(min(2, max(-2, adjustment))) * 0.0125))
         if (roll ?? Double.random(in: 0..<1, using: &random)) < accuracy || ranked.count == 1 { return best }
