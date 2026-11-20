@@ -353,3 +353,12 @@ Simulator captures at 40 mm and 42 mm show clock clearance, all four initial cho
 ## Native macOS
 
 The native macOS 14+ target shares the garden art, Classic game and rival profiles. Windows open at 1000 × 820 points, with a 620 × 660 minimum. At widths of at least 900 points, game scores and replay form a 260-point column beside the board; compact windows retain the scrolling vertical game. Native Game/File menus expose New Game (⌘N), Replay (⌘R), player options (⌘,) and Leave Game (⇧⌘W), with Escape confirming exit. Player and replay sheets have desktop sizing. Only the visible home or game supplies menu actions and accessibility controls.
+
+
+## Native tvOS
+
+Home reserves the upper area for the complete two-line vine title and anchors the five main actions near the bottom. Player is a horizontal card screen: two-player Pass & Play first, then the original rival and any strategy variant together at each existing level. Each card has an avatar, readable name, explicit level and short description. Board Size has a separate live preview, including 15 × 15.
+
+During play, a flat board stack gives the focused tile one paint order above all neighbors. A computer pick raises and outlines its actual chosen square for 300 ms before scoring. A full-width points pill and glowing orbs fly to the score over 480 ms; the active lane and tile tints hand over in 700 ms. The last points remain faintly visible in the used square. System Reduce Motion suppresses movement while keeping the static computer acknowledgment. Scores show the opponent's avatar and plain name. At completion, player-colored circle/diamond marks identify ownership, small numbers show turn order, and New Game receives focus after the final flight. Back handles leaving and returning through Continue.
+
+The TV guide keeps one actual 4 × 4 grid mounted as moves and scores advance or reverse. Next starts focused; Previous restores the real number and score. The non-TV guide retains its existing composition and iOS horizontal swipe gesture. The layered TV icon and static/dynamic Top Shelf artwork remain the approved assets, with an opaque back and separate transparent middle/front icon layers.

@@ -4,7 +4,7 @@
 
 ## Platform
 
-ios, macos, visionos, watchos
+ios, macos, visionos, watchos, tvos
 
 ## Product purpose
 
@@ -16,9 +16,13 @@ The independent watchOS edition supports watchOS 10 and later. Local play is a s
 
 The Watch friend inbox connects through the paired iPhone to the same Game Center races played on iPhone, iPad, Mac and Vision Pro. Each race has its own saved board, legal-number choices and scores. The phone authenticates the player and validates and saves the turn before the Watch shows it. The inbox remains readable offline, but refreshing or sending a move requires the paired phone. Friend invitations and rematches start on the other platforms. This preserves existing friend-game identities because modern Game Center player IDs are unavailable on watchOS.
 
+The native tvOS 17+ edition uses the Siri Remote. Home keeps the complete vine title above a bottom row of Play, Continue, Player, Board Size and How to Play. Player shows the eighteen original opponents plus fifteen named strategy variants at existing levels, each with an avatar, level and strategy description; Pass & Play is labelled for two players. Board size is independent, with a focus-driven preview and sizes 4 through 15. The installed `tv.game.v1` save schema and opponent IDs remain readable.
+
+TV turns preview the computer's chosen tile before resolving, fly a complete points number and glowing orbs to the score, and animate the row/column handoff over 700 ms. The most recent points remain faintly in their square. Finished boards show ownership and turn order and offer New Game. Back opens an unfinished-game leave confirmation; Continue resumes it from Home. Live play has no separate Home, New Game or Replay buttons. The native TV guide advances and reverses one deterministic 4×4 board, reopens at its first step, and respects system Reduce Motion. These new gameplay presentation effects are TV-only; the existing non-TV guide and iOS swipe behavior are preserved.
+
 ## Capabilities and constraints
 
-Classic is the only game, as explicitly requested. Keep human/computer players, board sizes from 4 to 14, randomized starts in computer games on iPhone/iPad/Mac/Vision, local player names, and existing head-to-head win history. No network or account is needed to play. The existing SwiftUI app targets iOS 17 and supports portrait-only iPhone and adaptive iPad layouts. A native macOS target supports macOS 14 and later, reusing the game, views and assets with desktop layout, menus and keyboard commands.
+Classic is the only game, as explicitly requested. Keep human/computer players, board sizes from 4 to 14 on iPhone/iPad/Mac/Vision, randomized starts in computer games on iPhone/iPad/Mac/Vision, local player names, and existing head-to-head win history. No network or account is needed to play. The existing SwiftUI app targets iOS 17 and supports portrait-only iPhone and adaptive iPad layouts. A native macOS target supports macOS 14 and later, reusing the game, views and assets with desktop layout, menus and keyboard commands.
 
 Computer defaults to player 2. Eighteen selectable levels each have a human name, motion and optional phrases; names run alphabetically from easiest (Amara) to hardest (Zuri), and painted portraits stay with their names (Rosa and Wren show a lettered leaf badge until they have paintings). Above level 1 a rival never ends the game on a loss when another move keeps it going, and the search scores a finished game as a decisive win or loss. When the computer plays itself each seat has its own rival; if both seats pick the same rival, player 1 shows that rival's lettered leaf badge instead of the painting. Chat starts off. Adaptive difficulty starts at the easiest rival and adjusts between completed games using bounded AIMD toward a rolling 60–70% human win band. Learning is local and separate per named human, board size and seat, with manual difficulty and reset controls; no human win rate is guaranteed. A labelled button under the board replays the last computer move while pausing live play. Computer-only games require Play before moving.
 

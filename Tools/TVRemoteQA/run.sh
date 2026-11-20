@@ -14,7 +14,7 @@ devices=json.load(open(sys.argv[2]))['devices']
 assert any('tvOS' in runtime and d['udid']==wanted for runtime,group in devices.items() for d in group), 'Supply an available tvOS Simulator UDID; physical devices are excluded.'
 PY
 git rev-parse HEAD > "$qa_output/revision.txt"
-git diff --binary > "$qa_output/uncommitted.patch"
+git diff HEAD --binary > "$qa_output/uncommitted.patch"
 xcrun swiftc -parse-as-library 'Tally Tangle/MountainGame.swift' 'Tally Tangle/MountainMatches.swift' \
   Tools/ReleaseChecks/rival-strategy-check.swift -o "$qa_output/rival-check"
 "$qa_output/rival-check" > "$qa_output/model.log"

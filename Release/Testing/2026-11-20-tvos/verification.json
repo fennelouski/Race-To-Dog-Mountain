@@ -1,0 +1,138 @@
+{
+  "date": "2026-11-20",
+  "timezone": "Europe/Amsterdam",
+  "base_main": "b3f7dcd762e2a37fbc1589ef9631114dd69df8b3",
+  "studio_candidate": "58f4c61d5dc0511e1a6ca9007fac0a34da7cddb3",
+  "app_source_revision": "3aa7e3d7c910c7d9309a17c739ba886bf9b63f2b",
+  "binary_sha256": "4e6c0355d612b9a3de96642b9e73b031b906e17288815b60610f2d0d7e2a4eda",
+  "xcode": "27.1 (27A9275)",
+  "runtime": "tvOS 26.4",
+  "simulator_udid": "291087EB-885A-4D77-9EF4-14335AB1508D",
+  "test_result_bundle": "/tmp/tally-reconcile-passing.xcresult",
+  "test_log": "/tmp/tally-reconcile-passing.log",
+  "tests_passed": [
+    "testComputerPresentation",
+    "testGuideNextPreviousBackAndReopen",
+    "testLocalRoundResultsAndResume",
+    "testPlayerRosterAnd15Preview",
+    "testStillGuide",
+    "testSystemReduceMotion",
+    "testTopShelf"
+  ],
+  "failures": 0,
+  "xcode_exit_code": 0,
+  "ios_build": "passed",
+  "ios_guide_source_preserved": true,
+  "extra_ios_ui_run": "interrupted before tests; Xcode SDK metadata invalidDigitCount(94232)",
+  "model_checks": {
+    "rivals": 15,
+    "existing_difficulty_ids": 18,
+    "seeded_boards": 500,
+    "tutorial_four_move_paths": 108,
+    "legacy_tv_modes_per_level": 2
+  },
+  "icon_layers": {
+    "sizes": [
+      [
+        400,
+        240
+      ],
+      [
+        1280,
+        768
+      ]
+    ],
+    "scales": [
+      1,
+      2
+    ],
+    "layers": [
+      "Back",
+      "Middle",
+      "Front"
+    ],
+    "alpha_verified": true,
+    "source_art_unchanged_from_main": true
+  },
+  "media": {
+    "computer_turn": {
+      "source": "/tmp/tally-reconcile-evidence/final-computer-turn.mov",
+      "source_app_binary_matches": true,
+      "excerpt_start_seconds": 21.5,
+      "excerpt_duration_seconds": 5.5,
+      "speed": 1
+    }
+  },
+  "artifacts": {
+    "captures/Board-15-after-computer.png": {
+      "bytes": 1669117,
+      "sha256": "805528cb42b0ff6c1fe1c7dd450a173af9eae6356ec84db02efbd2db49f24a5a"
+    },
+    "captures/Board-size-15-preview.png": {
+      "bytes": 1728611,
+      "sha256": "68402601aaa21321cfebc75b6317915c9e2b9ab34171b411292247f27290225a"
+    },
+    "captures/Computer-round-last-score.png": {
+      "bytes": 1420794,
+      "sha256": "547a586b5196098a6a5dca487d4b8e6c187a56664c3491ccbb9bbcb09ec9b7df"
+    },
+    "captures/Guide-forward.png": {
+      "bytes": 1682810,
+      "sha256": "6d886433cfa58d24ec6017b04d6de59d5d76abb5ebccb902f44ea2477a2aeb5c"
+    },
+    "captures/Guide-system-reduce-motion.png": {
+      "bytes": 1678954,
+      "sha256": "ecc4b74ddbc391059f99e7dd4a6f1be407e8529ffb04bf6da30b793bbd27d0e3"
+    },
+    "captures/Home-full-title.png": {
+      "bytes": 1881397,
+      "sha256": "2b56d8deb6a7176e69d811604713901b7ba95f391b1517d47854dde043cc304a"
+    },
+    "captures/Player-new-rivals.png": {
+      "bytes": 1734319,
+      "sha256": "ea3560ae43cdb3c33eb250a9c6cfc62cec63faae2cdaaba39803dc2aaf042491"
+    },
+    "captures/Result-owner-and-turn-order.png": {
+      "bytes": 1280388,
+      "sha256": "39fa60b2db030c85d2275fa91de0bbbd35eaf683a3c3fc5ab33e149cfd495d52"
+    },
+    "captures/System-reduce-motion-on.png": {
+      "bytes": 2016653,
+      "sha256": "af26688b5e30904722e684ab509d7685c38585621a5a99a533fa503233a8ac08"
+    },
+    "captures/Top-shelf-and-layered-icon.png": {
+      "bytes": 1709127,
+      "sha256": "89ab5e8ea2b907149fe78b84ac3e08614f9d5b240010f88f75a981777a9dd93e"
+    },
+    "captures/Top-shelf-opened-player.png": {
+      "bytes": 1735228,
+      "sha256": "bef9e83bbcb8c612a8780f1044e3f5e352a2b322bea23a785fe77b38d15686e1"
+    },
+    "captures/Top-shelf-score-focused.png": {
+      "bytes": 1716258,
+      "sha256": "6e72cec8387f669c97433819b0c67c015cf625da77c32ed71d18800cbee5261a"
+    },
+    "captures/Top-shelf-together-focused.png": {
+      "bytes": 1590467,
+      "sha256": "cb063d126bc919073b36f8b6684521bb60069f67c22ed1d86c4f48f58a9f4b8a"
+    },
+    "captures/computer-pick.png": {
+      "bytes": 756143,
+      "sha256": "cae62135f0ec0f3a026d8d10b8ce1b0a620de947a56a63fc7af7083febdaf79b"
+    },
+    "captures/points-flight.png": {
+      "bytes": 749309,
+      "sha256": "869babb1b37416061faa25e842361cc3ce86c3d184e2235a274c10c96c015fa5"
+    },
+    "computer-turn.mp4": {
+      "bytes": 570647,
+      "sha256": "5ee220d2fcae42a667d409cb6ca6ffb53dcb2e0dd854bebb7d66356661a6d125"
+    },
+    "remote-captures.jpg": {
+      "bytes": 516256,
+      "sha256": "bbcfed2209f54ebb94b14295b94591eca1be53f1da0ba8f7be63029cbb30540f"
+    }
+  },
+  "tvos_build_log": "/tmp/tally-reconcile-final-build.log",
+  "ios_build_log": "/tmp/tally-reconcile-ios.log"
+}

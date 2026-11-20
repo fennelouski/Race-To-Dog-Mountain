@@ -199,7 +199,11 @@ final class TallyRemoteTests: XCTestCase {
             let icon = home.icons["Tally Tangle"]
             XCTAssertTrue(icon.waitForExistence(timeout: 10))
             if !icon.hasFocus { remote.press(.down) }
-            if !icon.hasFocus { focus(icon, .right, limit: 5) }
+            if !icon.hasFocus {
+                let current = home.icons.allElementsBoundByIndex.first(where: \.hasFocus)
+                let direction: XCUIRemote.Button = (current?.frame.midX ?? 0) > icon.frame.midX ? .left : .right
+                focus(icon, direction, limit: 5)
+            }
             XCTAssertTrue(home.cells["Choose a tile"].waitForExistence(timeout: 10))
             photo("Top-shelf-and-layered-icon")
             remote.press(.up)
@@ -225,7 +229,9 @@ final class TallyRemoteTests: XCTestCase {
         photo("Top-shelf-together-focused")
         select()
         XCTAssertTrue(app.buttons["tv.local"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.buttons["tv.local"].hasFocus)
+        eventually("Shelf focuses the two-player card after the page mounts") {
+            self.app.buttons["tv.local"].hasFocus
+        }
         photo("Top-shelf-opened-player")
     }
 }
