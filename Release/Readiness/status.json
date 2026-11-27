@@ -27,64 +27,81 @@
   "pdfPages": 164,
   "pdfSHA256": "8fdf1d94b85c5e8743f6b99be8299de002b6486781f80956678982c419f950c5",
   "archivesPrepared": 4,
-  "version": "2.3",
+  "version": "2.3.1",
   "translatedUILanguagesAudited": 51,
-  "translatableKeysPerLanguage": 428,
+  "translatableKeysPerLanguage": 445,
   "limitations": [
     "Three blank frames from the additional medium-iPhone set were excluded; that bonus set contains 27 native captures.",
     "Live book/laptop Duo pose verification remains blocked by unresponsive simulator tools. Fold-aware changes compile and are archived.",
     "Store screenshot captions remain English; translated locales inherit the primary marketing galleries.",
-    "Structural localization checks are complete; native-speaker review and rendered accessibility/RTL checks are not certified.",
-    "Physical-device comfort, two-account Game Center delivery and live Messages delivery remain unverified."
+    "Physical-device comfort, two-account Game Center delivery and live Messages delivery remain unverified.",
+    "Recent gameplay commits add 17 untranslated keys across 51 languages, plus one uncatalogued TV label. The icon update does not introduce these strings; the current localization audit reports them.",
+    "New icon depth layers have static image and build validation; physical-device focus motion and headset appearance are not certified.",
+    "The 2.3 screenshot-preview PDF describes earlier readiness and artwork; use the Jungle Jewel preview for the new icons."
   ],
-  "storeReviewSummary": "iOS, macOS and visionOS 2.3 submitted November 19, 2026 and Waiting for Review. tvOS remains Ready for Review.",
-  "storeBuildSummary": "iOS: 2.3 (2026111803). macOS, visionOS and tvOS: 2.3 (2026111802). All uploads validated.",
-  "appStoreConnectAudit": "Release/Readiness/2026-11-18/upload-and-staging-status.json",
+  "storeReviewSummary": "tvOS 2.3.1 (2026112101) resubmitted November 24, 2026 and confirmed Waiting for Review after Apple requested additional information. iOS, macOS and visionOS 2.3.1 observed Ready for Distribution.",
+  "storeBuildSummary": "All four 2.3.1 (2026112101) archives uploaded successfully through Xcode Organizer, processed, attached and validated by App Store Connect.",
+  "appStoreConnectAudit": "Release/Readiness/2026-11-22/submission-receipt.json",
   "appStoreConnect": {
     "appId": "971329310",
     "iOS": {
-      "version": "2.3",
-      "build": "2026111803",
-      "status": "Waiting for Review",
+      "version": "2.3.1",
+      "build": "2026112101",
+      "status": "Ready for Distribution",
       "storeLocaleCount": 50,
-      "submissionId": "0a1d2793-dbd6-44b9-aad8-a196c55fd11d",
-      "submittedDate": "2026-11-19"
+      "uploadStatus": "Complete",
+      "buildProcessingStatus": "Complete",
+      "buildAttached": true,
+      "metadataLocalesInheritedFrom2.3": true,
+      "submissionId": "474da27b-8158-4de1-a39a-b5d00acd41a4"
     },
     "macOS": {
-      "version": "2.3",
-      "build": "2026111802",
-      "status": "Waiting for Review",
+      "version": "2.3.1",
+      "build": "2026112101",
+      "status": "Ready for Distribution",
       "storeLocaleCount": 50,
-      "submissionId": "ae9feaae-eed6-4032-9340-65eefe3f2501",
-      "submittedDate": "2026-11-19"
+      "uploadStatus": "Complete",
+      "buildProcessingStatus": "Complete",
+      "buildAttached": true,
+      "metadataLocalesInheritedFrom2.3": true,
+      "submissionId": "27c21834-3e89-4766-ab0b-3b4b1bf93df1"
     },
     "tvOS": {
-      "version": "2.3",
-      "build": "2026111802",
-      "status": "Ready for Review",
-      "storeLocaleCount": 50
-    },
-    "visionOS": {
-      "version": "2.3",
-      "build": "2026111802",
+      "version": "2.3.1",
+      "build": "2026112101",
       "status": "Waiting for Review",
       "storeLocaleCount": 50,
-      "submissionId": "04dae191-a714-4f08-babd-d5e29ad9b6a0",
-      "submittedDate": "2026-11-19"
+      "uploadStatus": "Complete",
+      "buildProcessingStatus": "Complete",
+      "buildAttached": true,
+      "metadataLocalesInheritedFrom2.3": true,
+      "submissionId": "10f603b1-8dc3-4f9a-9b4d-2b8deb1ca1d3",
+      "resubmittedDate": "2026-11-24"
+    },
+    "visionOS": {
+      "version": "2.3.1",
+      "build": "2026112101",
+      "status": "Ready for Distribution",
+      "storeLocaleCount": 50,
+      "uploadStatus": "Complete",
+      "buildProcessingStatus": "Complete",
+      "buildAttached": true,
+      "metadataLocalesInheritedFrom2.3": true,
+      "submissionId": "6545762d-f264-4e30-b507-540d9ea65232"
     }
   },
   "builds": {
-    "iOS": "2026111803",
-    "macOS": "2026111802",
-    "visionOS": "2026111802",
-    "tvOS": "2026111802"
+    "iOS": "2026112101",
+    "macOS": "2026112101",
+    "visionOS": "2026112101",
+    "tvOS": "2026112101"
   },
   "storeLocalesPerPlatform": 50,
-  "allRequestedReleasesReadyToSubmit": true,
+  "allRequestedReleasesReadyToSubmit": false,
   "discoveryAssets": {
     "header": "Release/Marketing/Discovery/header.png",
     "searchResults": "Release/Marketing/Discovery/search-results.png",
-    "uploadStatus": "Uploaded and assigned; iOS 2.3 draft validated as Ready for Review.",
+    "uploadStatus": "Header and search-results artwork visually verified as assigned to iOS 2.3.1 before submission on November 22, 2026.",
     "previousReleaseStatusesRetained": true,
     "previewsVerified": [
       "iPhone header",
@@ -94,5 +111,20 @@
     ],
     "evidence": "Release/Readiness/2026-11-18/header-device-preview.jpg"
   },
-  "latestSubmissionReceipt": "Release/Readiness/2026-11-19/submission-receipt.json"
+  "latestSubmissionReceipt": "Release/Readiness/2026-11-24/tvos-submission-receipt.json",
+  "allFourIconUpdateUploadsVerified": true,
+  "localizationCatalogIssueCount": 867,
+  "uncataloguedLiteralUICount": 1,
+  "iconUpdate": {
+    "name": "Jungle Jewel",
+    "concept": 3,
+    "preview": "Release/Brand/JungleJewel/preview.html",
+    "assets": "Release/Brand/JungleJewel/asset-validation.json",
+    "archives": "Release/Brand/JungleJewel/archive-validation.json",
+    "reviewReadinessProof": "Release/Readiness/2026-11-21/all-platforms-icon-ready.png"
+  },
+  "allRequestedReleasesSubmitted": true,
+  "latestTvOSSubmissionAudit": "Release/Readiness/2026-11-24/tvos-submission-receipt.json",
+  "projectTasks": "TASKS.md",
+  "lastObservedAppStoreStatusDate": "2026-11-24"
 }

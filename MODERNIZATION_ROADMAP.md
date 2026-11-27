@@ -1,5 +1,7 @@
 # iOS 17+ Modernization Roadmap for Tally Tangle
 
+> Historical modernization snapshot. The current shared task list for all platforms is [TASKS.md](TASKS.md). The proposals and checkboxes below describe the earlier Objective-C app; reassess them against the shipped SwiftUI app before acting.
+
 ## Summary
 
 This document tracks the modernization progress for the Tally Tangle iOS game app. The app has been significantly updated for iOS 17+ compatibility with modern APIs and best practices.

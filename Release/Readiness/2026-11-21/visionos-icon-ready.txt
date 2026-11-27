@@ -1,0 +1,18 @@
+        - link "2.3.1 Ready for Review":
+          - text: 2.3.1 Ready for Review
+        - link "2.3.1 Ready for Review":
+          - text: 2.3.1 Ready for Review
+      - heading "visionOS App" [level=2]
+        - link "2.3.1 Ready for Review":
+          - text: 2.3.1 Ready for Review
+  - heading "visionOS App Version 2.3.1" [level=2]
+      - row "App Icon 2.3.1 (2026112101) Nov 21, 2026 at 11:33 PM":
+        - cell "App Icon 2.3.1 (2026112101)":
+          - link "2.3.1 (2026112101)":
+      - row "icon Tally Tangle macOS App 2.1 icon Tally Tangle visionOS App 2.1":
+        - row "icon Tally Tangle visionOS App 2.1":
+          - gridcell "visionOS App":
+            - generic: visionOS App
+  - textbox "Notes": Version 2.3.1 build 2026112101. New three-layer Jungle Jewel spatial icon. Native visionOS app with a resizable floating window and no immersive space or camera/room permissions. Play starts a local game; player options change the rival and board. Local play needs no app account. Optional Game Center races use the system account. Physical-headset comfort and two-account Game Center delivery have not been verified.
+          - link "visionOS App 2.3.1":
+        - paragraph: 2.3.1 (2026112101)

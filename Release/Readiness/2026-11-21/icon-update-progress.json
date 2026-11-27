@@ -1,0 +1,22 @@
+{
+  "version": "2.3.1",
+  "build": "2026112101",
+  "selectedIcon": "Jungle Jewel (03)",
+  "assetChecks": "40 referenced images passed dimension and alpha checks",
+  "archives": {
+    "iOS": "Xcode upload complete; processed, attached and Ready for Review in Connect",
+    "macOS": "Xcode upload complete; processed, attached and Ready for Review in Connect",
+    "visionOS": "Xcode upload complete; processed, attached and Ready for Review in Connect",
+    "tvOS": "Xcode upload complete; processed, attached and Ready for Review in Connect"
+  },
+  "connectDrafts": "Created iOS, macOS and visionOS 2.3.1 drafts; updated unsubmitted tvOS draft to 2.3.1 and removed old attached build",
+  "existingLocalizationIssue": "Recent gameplay commits introduce 17 untranslated catalog keys across 51 languages and one uncatalogued TV label. These were not introduced by the icon update.",
+  "connectMacBuildID": "b0f1670d-0fcd-49da-ae66-98bde366a516",
+  "allFourXcodeUploadsSucceeded": true,
+  "remainingWork": [],
+  "notSubmittedForReview": true,
+  "connectIOSBuildID": "6afc3718-e8b6-495e-b929-50c851572a9c",
+  "allFourReleasesReadyForReview": true,
+  "proof": "Release/Readiness/2026-11-21/all-platforms-icon-ready.png",
+  "verifiedDate": "2026-11-21"
+}

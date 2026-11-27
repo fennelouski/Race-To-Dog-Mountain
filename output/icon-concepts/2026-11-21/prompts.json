@@ -1,0 +1,62 @@
+{
+  "generator": "Built-in image_gen",
+  "purpose": "Eight icon concepts for selection; existing app icons not replaced.",
+  "options": [
+    {
+      "id": "01",
+      "name": "Fresh Grid",
+      "prompt": "Use case: logo-brand. Create ONE polished square app-icon concept for Tally Tangle, a playful strategy grid game. The central mark must be constructed from exactly TWO interlocking capital T-shaped vines: one upright T and one inverted T offset sideways, with their long horizontal crossbars at different heights and the two vertical stems extending through the crossbars to create a recognizable four-stroke # / game-grid silhouette. Make the two T structures visually traceable. Thick stems, very few strategically placed leaves, clean readable negative space. Mark occupies central 70% of canvas. Full-bleed opaque square background, no rounded-corner mask, no frame or mockup. No words, numbers, labels, typography, watermarks, flowers, extra symbols, or surrounding objects. Professional distinctive icon readable at 48px.\nDirection: Flat vector-inspired graphic. Bright lime and emerald vines interwoven at four precise crossings on deep midnight forest green. Plump simple stems, crisp silhouette, only four tiny leaves, calm and exceptionally minimal.",
+      "source": "/Users/nathanfennel/.codex/generated_images/01a1e95a-ea79-71e3-9803-e39461074c9e/exec-68881a72-ec90-48c0-9668-43ab0a6ab146.png",
+      "file": "01-fresh-grid.png"
+    },
+    {
+      "id": "02",
+      "name": "Woven Canopy",
+      "prompt": "Use case: logo-brand. Create ONE polished square app-icon concept for Tally Tangle, a playful strategy grid game. The central mark must be constructed from exactly TWO interlocking capital T-shaped vines: one upright T and one inverted T offset sideways, with their long horizontal crossbars at different heights and the two vertical stems extending through the crossbars to create a recognizable four-stroke # / game-grid silhouette. Make the two T structures visually traceable. Thick stems, very few strategically placed leaves, clean readable negative space. Mark occupies central 70% of canvas. Full-bleed opaque square background, no rounded-corner mask, no frame or mockup. No words, numbers, labels, typography, watermarks, flowers, extra symbols, or surrounding objects. Professional distinctive icon readable at 48px.\nDirection: Premium softly dimensional sculpted botanical icon. Two rich green T vines weave over-under into a compact balanced hash symbol on pale warm ivory. Broad satin stems, subtle natural taper, four emerald leaves, soft restrained shadows. Organic and elegant.",
+      "source": "/Users/nathanfennel/.codex/generated_images/01a1e95a-ea79-71e3-9803-e39461074c9e/exec-b4e08142-05cd-415d-b826-7e9c4377d21f.png",
+      "file": "02-woven-canopy.png"
+    },
+    {
+      "id": "03",
+      "name": "Jungle Jewel",
+      "prompt": "Use case: logo-brand. Create ONE polished square app-icon concept for Tally Tangle, a playful strategy grid game. The central mark must be constructed from exactly TWO interlocking capital T-shaped vines: one upright T and one inverted T offset sideways, with their long horizontal crossbars at different heights and the two vertical stems extending through the crossbars to create a recognizable four-stroke # / game-grid silhouette. Make the two T structures visually traceable. Thick stems, very few strategically placed leaves, clean readable negative space. Mark occupies central 70% of canvas. Full-bleed opaque square background, no rounded-corner mask, no frame or mockup. No words, numbers, labels, typography, watermarks, flowers, extra symbols, or surrounding objects. Professional distinctive icon readable at 48px.\nDirection: Bold glossy casual puzzle game art, vibrant jade and turquoise vines with luminous lime edges, forming a thick strong grid monogram on dark teal radial-gradient background. Subtle rounded 3D bevels, lively yet restrained, a few broad leaves. Highly polished.",
+      "source": "/Users/nathanfennel/.codex/generated_images/01a1e95a-ea79-71e3-9803-e39461074c9e/exec-429d7a75-71f4-49e4-b41b-f71379e5d121.png",
+      "file": "03-jungle-jewel.png"
+    },
+    {
+      "id": "04",
+      "name": "Twin Vines",
+      "prompt": "Use case: logo-brand. Create ONE polished square app-icon concept for Tally Tangle, a playful strategy grid game. The central mark must be constructed from exactly TWO interlocking capital T-shaped vines: one upright T and one inverted T offset sideways, with their long horizontal crossbars at different heights and the two vertical stems extending through the crossbars to create a recognizable four-stroke # / game-grid silhouette. Make the two T structures visually traceable. Thick stems, very few strategically placed leaves, clean readable negative space. Mark occupies central 70% of canvas. Full-bleed opaque square background, no rounded-corner mask, no frame or mockup. No words, numbers, labels, typography, watermarks, flowers, extra symbols, or surrounding objects. Professional distinctive icon readable at 48px.\nDirection: Crisp minimal two-color monogram, one upright T vine golden chartreuse and one inverted T vine fresh emerald, unmistakable interlocking geometry, two small terminal leaves per vine, on deep indigo background. Flat graphic, strong negative-space central square, almost no shading.",
+      "source": "/Users/nathanfennel/.codex/generated_images/01a1e95a-ea79-71e3-9803-e39461074c9e/exec-fdab3598-bc21-44c8-8c8b-06921cd8475a.png",
+      "file": "04-twin-vines.png"
+    },
+    {
+      "id": "05",
+      "name": "Forest Carving",
+      "prompt": "Use case: logo-brand. Create ONE polished square app-icon concept for Tally Tangle, a playful strategy grid game. The central mark must be constructed from exactly TWO interlocking capital T-shaped vines: one upright T and one inverted T offset sideways, with their long horizontal crossbars at different heights and the two vertical stems extending through the crossbars to create a recognizable four-stroke # / game-grid silhouette. Make the two T structures visually traceable. Thick stems, very few strategically placed leaves, clean readable negative space. Mark occupies central 70% of canvas. Full-bleed opaque square background, no rounded-corner mask, no frame or mockup. No words, numbers, labels, typography, watermarks, flowers, extra symbols, or surrounding objects. Professional distinctive icon readable at 48px.\nDirection: Tactile matte clay style. A pair of thick moss-green vine T shapes form an architectural hash-grid with soft rounded corners, over-under crossings, tiny leaf buds. Warm terracotta orange square background. Soft ambient shadows, simple chunky geometric organic forms.",
+      "source": "/Users/nathanfennel/.codex/generated_images/01a1e95a-ea79-71e3-9803-e39461074c9e/exec-7b2817fc-e348-49ef-ae9b-b898b1280275.png",
+      "file": "05-forest-carving.png"
+    },
+    {
+      "id": "06",
+      "name": "Living Lattice",
+      "prompt": "Use case: logo-brand. Create ONE polished square app-icon concept for Tally Tangle, a playful strategy grid game. The central mark must be constructed from exactly TWO interlocking capital T-shaped vines: one upright T and one inverted T offset sideways, with their long horizontal crossbars at different heights and the two vertical stems extending through the crossbars to create a recognizable four-stroke # / game-grid silhouette. Make the two T structures visually traceable. Thick stems, very few strategically placed leaves, clean readable negative space. Mark occupies central 70% of canvas. Full-bleed opaque square background, no rounded-corner mask, no frame or mockup. No words, numbers, labels, typography, watermarks, flowers, extra symbols, or surrounding objects. Professional distinctive icon readable at 48px.\nDirection: Graphic botanical paper-cut style. Two dark forest-green T vines lock together into a slightly tilted dynamic pound-sign grid with clean square openings on pale pistachio background. Small leaf tips built into only the ends, flat shapes and one subtle layer of cut-paper shadow, sharp memorable silhouette.",
+      "source": "/Users/nathanfennel/.codex/generated_images/01a1e95a-ea79-71e3-9803-e39461074c9e/exec-c1e3f51a-495b-4540-bfda-d68587f045c9.png",
+      "file": "06-living-lattice.png"
+    },
+    {
+      "id": "07",
+      "name": "Moonlit Tangle",
+      "prompt": "Use case: logo-brand. Create ONE polished square app-icon concept for Tally Tangle, a playful strategy grid game. The central mark must be constructed from exactly TWO interlocking capital T-shaped vines: one upright T and one inverted T offset sideways, with their long horizontal crossbars at different heights and the two vertical stems extending through the crossbars to create a recognizable four-stroke # / game-grid silhouette. Make the two T structures visually traceable. Thick stems, very few strategically placed leaves, clean readable negative space. Mark occupies central 70% of canvas. Full-bleed opaque square background, no rounded-corner mask, no frame or mockup. No words, numbers, labels, typography, watermarks, flowers, extra symbols, or surrounding objects. Professional distinctive icon readable at 48px.\nDirection: Refined luminous game icon. Two thick jewel emerald and mint T-shaped vines interlace as a symmetric grid monogram with rich shaded depth on a dark purple midnight background. Slight inner glow confined to stem highlights, few small leaves, restrained high contrast, no particles.",
+      "source": "/Users/nathanfennel/.codex/generated_images/01a1e95a-ea79-71e3-9803-e39461074c9e/exec-3252161b-39ed-435a-a7fd-76d6a2df24aa.png",
+      "file": "07-moonlit-tangle.png"
+    },
+    {
+      "id": "08",
+      "name": "Playful Sprout",
+      "prompt": "Use case: logo-brand. Create ONE polished square app-icon concept for Tally Tangle, a playful strategy grid game. The central mark must be constructed from exactly TWO interlocking capital T-shaped vines: one upright T and one inverted T offset sideways, with their long horizontal crossbars at different heights and the two vertical stems extending through the crossbars to create a recognizable four-stroke # / game-grid silhouette. Make the two T structures visually traceable. Thick stems, very few strategically placed leaves, clean readable negative space. Mark occupies central 70% of canvas. Full-bleed opaque square background, no rounded-corner mask, no frame or mockup. No words, numbers, labels, typography, watermarks, flowers, extra symbols, or surrounding objects. Professional distinctive icon readable at 48px.\nDirection: Friendly bold modern game icon. Two chunky rounded grassy green T vines crossing into a compact hashtag lattice, softly puffed rubber-like shapes, two larger paired leaves near diagonal outer ends, sunny pale golden yellow background, clean frontal view, subtle dimensional lighting and broad simple surfaces.",
+      "source": "/Users/nathanfennel/.codex/generated_images/01a1e95a-ea79-71e3-9803-e39461074c9e/exec-80c62ea6-1f25-41a2-9d75-889853a16acd.png",
+      "file": "08-playful-sprout.png"
+    }
+  ]
+}

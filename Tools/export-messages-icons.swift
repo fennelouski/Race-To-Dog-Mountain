@@ -4,8 +4,10 @@ import CoreGraphics
 import ImageIO
 import UniformTypeIdentifiers
 
-let source = URL(fileURLWithPath: "Messages/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png")
+let source = URL(fileURLWithPath: "Release/Brand/JungleJewel/mark.png")
 let artwork = CGImageSourceCreateImageAtIndex(CGImageSourceCreateWithURL(source as CFURL, nil)!, 0, nil)!
+let backgroundURL = URL(fileURLWithPath: "Release/Brand/JungleJewel/back.png")
+let background = CGImageSourceCreateImageAtIndex(CGImageSourceCreateWithURL(backgroundURL as CFURL, nil)!, 0, nil)!
 let directory = URL(fileURLWithPath: "Messages/Assets.xcassets/MessagesIcon.stickersiconset")
 try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
 var images: [[String: String]] = []
@@ -18,8 +20,7 @@ for (idiom, width, height, scales) in [
         let w = width * scale, h = height * scale
         let context = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
                                 space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
-        context.setFillColor(CGColor(red: 0, green: 0.12, blue: 0.16, alpha: 1))
-        context.fill(CGRect(x: 0, y: 0, width: w, height: h))
+        context.draw(background, in: CGRect(x: 0, y: 0, width: w, height: h))
         context.interpolationQuality = .high
         // Preserve the complete square artwork and its proportions in the wider Messages well.
         context.draw(artwork, in: CGRect(x: (w - h) / 2, y: 0, width: h, height: h))

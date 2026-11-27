@@ -1,0 +1,96 @@
+[
+  {
+    "archive": "build/release-20261121/Tally-Mac-JungleJewel.xcarchive",
+    "platform": "macosx",
+    "version": "2.3.1",
+    "build": "2026112101",
+    "signatureValid": true,
+    "iconName": "AppIcon",
+    "topShelf": null,
+    "architectures": "x86_64 arm64",
+    "dSYMCount": 1,
+    "newIconCompiled": true
+  },
+  {
+    "archive": "build/release-20261121/Tally-iOS-JungleJewel.xcarchive",
+    "platform": "iphoneos",
+    "version": "2.3.1",
+    "build": "2026112101",
+    "signatureValid": true,
+    "iconName": {
+      "CFBundlePrimaryIcon": {
+        "CFBundleIconFiles": [
+          "AppIcon60x60"
+        ],
+        "CFBundleIconName": "AppIcon"
+      }
+    },
+    "topShelf": null,
+    "architectures": "arm64",
+    "dSYMCount": 3,
+    "newIconCompiled": true,
+    "watchGameCenterEntitlement": true,
+    "watchIconCompiled": true
+  },
+  {
+    "archive": "build/release-20261121/Tally-Vision-JungleJewel.xcarchive",
+    "platform": "xros",
+    "version": "2.3.1",
+    "build": "2026112101",
+    "signatureValid": true,
+    "iconName": {
+      "CFBundlePrimaryIcon": "VisionIcon"
+    },
+    "topShelf": null,
+    "architectures": "arm64",
+    "dSYMCount": 1,
+    "newIconCompiled": true
+  },
+  {
+    "archive": "build/release-20261121/Tally-TV-JungleJewel.xcarchive",
+    "platform": "appletvos",
+    "version": "2.3.1",
+    "build": "2026112101",
+    "signatureValid": true,
+    "iconName": {
+      "CFBundlePrimaryIcon": "AppIcon"
+    },
+    "topShelf": {
+      "TVTopShelfPrimaryImage": "TopShelf",
+      "TVTopShelfPrimaryImageWide": "TopShelfWide"
+    },
+    "architectures": "arm64",
+    "extensionValidationFixes": {
+      "CFBundleDisplayName": "Tally Tangle",
+      "UIRequiredDeviceCapabilities": [
+        "arm64"
+      ]
+    },
+    "dSYMCount": 2,
+    "newIconCompiled": true,
+    "extensionMetadataValid": true,
+    "gameplayShelfCount": 3,
+    "compiledLayerStacksVerified": [
+      {
+        "idiom": "universal",
+        "layers": 3,
+        "canvas": [
+          400,
+          240
+        ]
+      },
+      {
+        "idiom": "marketing",
+        "layers": 3,
+        "canvas": [
+          1280,
+          768
+        ]
+      }
+    ],
+    "compiledTopShelfAssets": [
+      "TopShelf",
+      "TopShelfWide"
+    ]
+  }
+]
