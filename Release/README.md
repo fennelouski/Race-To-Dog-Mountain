@@ -1,5 +1,25 @@
 # Tally Tangle release
 
+Remaining project work is tracked in [TASKS.md](../TASKS.md). Dated sections below retain the status observed at that time.
+
+## tvOS resubmitted, 2026-11-24
+
+tvOS **2.3.1 (2026112101)** was resubmitted and confirmed **Waiting for Review**. Apple had requested additional information under Guideline 2.1. The November 23 review reply already includes a launch-first physical Apple TV demonstration and feature/access details; matching review notes were already saved. Updated the rejected review item and selected Resubmit to App Review. Receipt: [Readiness/2026-11-24/tvos-submission-receipt.json](Readiness/2026-11-24/tvos-submission-receipt.json). iOS, macOS and visionOS 2.3.1 were observed as Ready for Distribution.
+
+## Submitted for App Store review, 2026-11-22
+
+All four **2.3.1 (2026112101)** releases — iOS, macOS, tvOS, and visionOS — were submitted through App Store Connect and confirmed **Waiting for Review**. The iOS build includes Apple Watch and Messages. Submission IDs, links, and confirmation screenshots are in [Readiness/2026-11-22/](Readiness/2026-11-22/submission-receipt.json).
+
+The dedicated header (3840 × 1646) and search-results (3840 × 2560) images were visually verified as assigned to **iOS 2.3.1** before submission. Their local file hashes still match the discovery manifest. Existing automatic release settings were preserved. Earlier staging reports below are historical.
+
+## Jungle Jewel icon update, 2026-11-21
+
+The selected concept 03 is installed across iPhone/iPad/Duo, native Mac, Watch, Messages, Vision, and TV. TV includes three genuine depth layers at Home Screen and App Store sizes, four panoramic Top Shelf fallback exports, and three branded shelves using real gameplay. View [the artwork and illustrative parallax preview](Brand/JungleJewel/preview.html). Generation sources, prompts, reproducible Swift exporters, dimension/transparency checks, and archive-signature checks are in `Brand/JungleJewel/`.
+
+All four **2.3.1 (2026112101)** builds uploaded successfully through Xcode Organizer. **iOS, macOS, visionOS and tvOS are all Ready for Review**, with the new builds processed, attached, and validated by App Store Connect. The TV upload initially identified missing display-name and arm64 capability metadata in the newer Top Shelf extension; both were fixed, rebuilt, and accepted on retry. Current receipts and the four-platform readiness screenshot are in `Readiness/2026-11-21/`. No new 2.3.1 release has been submitted for review.
+
+The icon checks pass, but the localization audit independently flags 17 untranslated keys introduced by recent gameplay commits (867 missing translations across 51 languages), plus one uncatalogued TV label. Native focus-motion/headset appearance remains a device check. Earlier release records and the screenshot PDF below describe the preceding artwork. iOS, Mac, and Vision 2.3 were observed as Ready for Distribution on November 21.
+
 ## Submitted for App Store review, 2026-11-19
 
 iOS 2.3 (2026111803), macOS 2.3 (2026111802), and visionOS 2.3 (2026111802) were submitted through App Store Connect. All three show **Waiting for Review**. tvOS remains **Ready for Review** and was not submitted in this action. Receipts, submission IDs, and confirmation screenshots are in `Readiness/2026-11-19/`. Earlier readiness reports below describe the prior staging state.

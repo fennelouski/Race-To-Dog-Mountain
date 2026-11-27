@@ -1,165 +1,4558 @@
 {
   "sourceLanguage": "en",
   "translatedLanguageCount": 51,
-  "catalogKeyCount": 439,
-  "translatableKeyCount": 428,
+  "catalogKeyCount": 456,
+  "translatableKeyCount": 445,
   "coverage": {
     "am": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "ar": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "bg": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "bn": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "ca": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "cs": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "da": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "de": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "el": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "es": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "es-419": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "fi": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "fr": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "fr-CA": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "gu": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "he": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "hi": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "hr": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "hu": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "id": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "it": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "ja": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "kk": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "kn": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "ko": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "lt": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "ml": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "mr": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "ms": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "nb": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "nl": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "or": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "pa": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "pl": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "pt-BR": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "pt-PT": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "ro": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "ru": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "sk": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "sl": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "sv": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "ta": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "te": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "th": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "tr": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "uk": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "ur": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "vi": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "zh-HK": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "zh-Hans": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     },
     "zh-Hant": {
-      "translated": 428
+      "translated": 428,
+      "missing": 17
     }
   },
-  "issues": [],
-  "uncataloguedLiteralUI": [],
+  "issues": [
+    {
+      "key": "%@ is thinking",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ is thinking",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ of 3",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "%@ picks %@",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "+%@ points",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "2 players",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "Choose a gold tile. Its number goes to your score.",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "No moves left?",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "Pick from the row",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "Row %@, column %@, %@, turn %@",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "Small numbers show turn order.",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "Take turns on the same TV.",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "The game ends when the next player has no legal tile. The higher score wins.",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "The tile you pick opens its column for the second player.",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "Then play the column",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "Tie game",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "am",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "ar",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "bg",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "bn",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "ca",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "cs",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "da",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "de",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "el",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "es",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "es-419",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "fi",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "fr",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "fr-CA",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "gu",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "he",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "hi",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "hr",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "hu",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "id",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "it",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "ja",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "kk",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "kn",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "ko",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "lt",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "ml",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "mr",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "ms",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "nb",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "nl",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "or",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "pa",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "pl",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "pt-BR",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "pt-PT",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "ro",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "ru",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "sk",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "sl",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "sv",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "ta",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "te",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "th",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "tr",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "uk",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "ur",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "vi",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "zh-HK",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "zh-Hans",
+      "problem": "missing"
+    },
+    {
+      "key": "You can continue this game from the home screen.",
+      "locale": "zh-Hant",
+      "problem": "missing"
+    }
+  ],
+  "uncataloguedLiteralUI": [
+    {
+      "key": "Back to home",
+      "file": "TV/MountainTVApp.swift",
+      "line": 371
+    }
+  ],
   "scopeNotes": [
     "English is the source language. Regional variants use the closest supported language through Foundation fallback.",
     "InfoPlist.xcstrings preserves the Tally Tangle brand across languages; UI coverage is verified independently.",

@@ -1,0 +1,17 @@
+      - heading "iOS App" [level=2]
+        - link "2.3.1 Ready for Review":
+      - heading "macOS App" [level=2]
+        - link "2.3.1 Ready for Review":
+      - heading "tvOS App" [level=2]
+        - link "2.3.1 Ready for Review":
+      - heading "visionOS App" [level=2]
+        - link "2.3.1 Ready for Review":
+  - heading "tvOS App Version 2.3.1" [level=2]
+      - row "App Icon 2.3.1 (2026112101) Nov 21, 2026 at 11:35 PM":
+        - cell "App Icon 2.3.1 (2026112101)":
+          - link "2.3.1 (2026112101)":
+  - textbox "Notes": Version 2.3.1 build 2026112101. New Jungle Jewel app identity, three-layer tvOS parallax icon, and redesigned static and dynamic Top Shelf artwork. Native tvOS app. Play against one of 18 computer rivals or use Pass & Play with a friend. Choose a board from 4 × 4 to 14 × 14. Select a highlighted legal tile; Back opens the leave confirmation during play. Replay pauses live computer turns. The Top Shelf cards open the app through tallytangletv URLs. Local play works offline without an account. This edition does not offer Game Center or Messages.
+    - heading "Item Ready to Submit" [level=5]
+    - list "Item Ready to Submit":
+        - paragraph: 2.3.1 (2026112101)
+    - button "Submit for Review"

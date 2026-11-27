@@ -1,0 +1,686 @@
+{
+  "approvedConcept": 3,
+  "filesChecked": 40,
+  "issues": [],
+  "files": [
+    {
+      "path": "Tally Tangle/Images.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "dbc3249d9350c27e96ec8ebe1a0cb9acc217da4439cc8ffa68ff43781a7ab617"
+    },
+    {
+      "path": "Tally Tangle/Images.xcassets/AppIcon.appiconset/AppIcon-Mac-16@1x.png",
+      "size": [
+        16,
+        16
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "388504ca3062274090f85f2c2dfd2bbba0920faa9df34402aff450eb7b33d0c9"
+    },
+    {
+      "path": "Tally Tangle/Images.xcassets/AppIcon.appiconset/AppIcon-Mac-16@2x.png",
+      "size": [
+        32,
+        32
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "8ff6ee3aaeafdd2de0de39d9d4dabde1a4d91adf0defd20562107dd1355f7f31"
+    },
+    {
+      "path": "Tally Tangle/Images.xcassets/AppIcon.appiconset/AppIcon-Mac-32@1x.png",
+      "size": [
+        32,
+        32
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "8ff6ee3aaeafdd2de0de39d9d4dabde1a4d91adf0defd20562107dd1355f7f31"
+    },
+    {
+      "path": "Tally Tangle/Images.xcassets/AppIcon.appiconset/AppIcon-Mac-32@2x.png",
+      "size": [
+        64,
+        64
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "a4bf99b39aee6507688593c06da9d852ebb6209b2c68ca73ca14ee4375f6315f"
+    },
+    {
+      "path": "Tally Tangle/Images.xcassets/AppIcon.appiconset/AppIcon-Mac-128@1x.png",
+      "size": [
+        128,
+        128
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "dcece504a90d912cb714857d585c6cfebd5a065a648235b6136b45954b81ae33"
+    },
+    {
+      "path": "Tally Tangle/Images.xcassets/AppIcon.appiconset/AppIcon-Mac-128@2x.png",
+      "size": [
+        256,
+        256
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "1071e3d65290cd4a4cd53ea6b09f4922e8a4f82a6a381d1f70158b150076a88a"
+    },
+    {
+      "path": "Tally Tangle/Images.xcassets/AppIcon.appiconset/AppIcon-Mac-256@1x.png",
+      "size": [
+        256,
+        256
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "1071e3d65290cd4a4cd53ea6b09f4922e8a4f82a6a381d1f70158b150076a88a"
+    },
+    {
+      "path": "Tally Tangle/Images.xcassets/AppIcon.appiconset/AppIcon-Mac-256@2x.png",
+      "size": [
+        512,
+        512
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "a5ede38f94fcb8ee673cbdcd790f473fef1c29571b263e1110e6146fecafaace"
+    },
+    {
+      "path": "Tally Tangle/Images.xcassets/AppIcon.appiconset/AppIcon-Mac-512@1x.png",
+      "size": [
+        512,
+        512
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "a5ede38f94fcb8ee673cbdcd790f473fef1c29571b263e1110e6146fecafaace"
+    },
+    {
+      "path": "Tally Tangle/Images.xcassets/AppIcon.appiconset/AppIcon-Mac-512@2x.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "dbc3249d9350c27e96ec8ebe1a0cb9acc217da4439cc8ffa68ff43781a7ab617"
+    },
+    {
+      "path": "Watch/WatchAssets.xcassets/WatchIcon.appiconset/AppIcon-1024.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "405ba1cae53dbe39fcb836dda71829fba42b691b683e49e9ca1251c7e7d6984f"
+    },
+    {
+      "path": "Messages/Assets.xcassets/MessagesIcon.stickersiconset/Messages-60x45-2x.png",
+      "size": [
+        120,
+        90
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "c4bb76a3fde84b2e544c0e031c2b14306e48dc65b911eb0bc51aeb4e26b764d6"
+    },
+    {
+      "path": "Messages/Assets.xcassets/MessagesIcon.stickersiconset/Messages-60x45-3x.png",
+      "size": [
+        180,
+        135
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "01882179d302e26027de792590041e57bb5700e93fc3a65aac684cdc3ccda76a"
+    },
+    {
+      "path": "Messages/Assets.xcassets/MessagesIcon.stickersiconset/Messages-67x50-2x.png",
+      "size": [
+        134,
+        100
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "2dafadb2d18642a16ac7761601b8f7c50be35f8aaa4770fa464810b19124cabd"
+    },
+    {
+      "path": "Messages/Assets.xcassets/MessagesIcon.stickersiconset/Messages-74x55-2x.png",
+      "size": [
+        148,
+        110
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "b88396e05c10248417000e727d24f42c775fa4da24757d39cb9cf38154d44679"
+    },
+    {
+      "path": "Messages/Assets.xcassets/MessagesIcon.stickersiconset/Messages-27x20-2x.png",
+      "size": [
+        54,
+        40
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "ac27f688c5bfdf1e1713b65f634d4ef97f446d27cdd63600299965287aeb57f7"
+    },
+    {
+      "path": "Messages/Assets.xcassets/MessagesIcon.stickersiconset/Messages-27x20-3x.png",
+      "size": [
+        81,
+        60
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "980705fa286e0a7e4c5306e5f899d99d678ce6f52f1e7d17f14bab92884ef7d3"
+    },
+    {
+      "path": "Messages/Assets.xcassets/MessagesIcon.stickersiconset/Messages-32x24-2x.png",
+      "size": [
+        64,
+        48
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "233ef046a74f55d4217cb4c05b6d51d5f0f05070dbea07f507eae23b665c2334"
+    },
+    {
+      "path": "Messages/Assets.xcassets/MessagesIcon.stickersiconset/Messages-32x24-3x.png",
+      "size": [
+        96,
+        72
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "28a149245a7b02f22f19fb56c2134d2d16ebdb0de0844f05160d41be3a977076"
+    },
+    {
+      "path": "Messages/Assets.xcassets/MessagesIcon.stickersiconset/Messages-1024x768-1x.png",
+      "size": [
+        1024,
+        768
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "067663e7a5d74bf0618e4cb31ecb72da8ebf08f1f978c683c60cbb2cebf36761"
+    },
+    {
+      "path": "TV/TVAssets.xcassets/TVIcon.brandassets/TopShelfWide.imageset/image@1x.png",
+      "size": [
+        2320,
+        720
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "75e54475f68cfae27361ba8c8757ee4f7e2cb5ed391093aa69b5181eac2589f4",
+      "expectedSize": [
+        2320,
+        720
+      ]
+    },
+    {
+      "path": "TV/TVAssets.xcassets/TVIcon.brandassets/TopShelfWide.imageset/image@2x.png",
+      "size": [
+        4640,
+        1440
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "6d4359a2d847d4203237d83f660695fe797bcd2937b00d9406412ab6463d5a08",
+      "expectedSize": [
+        4640,
+        1440
+      ]
+    },
+    {
+      "path": "TV/TVAssets.xcassets/TVIcon.brandassets/TopShelf.imageset/image@1x.png",
+      "size": [
+        1920,
+        720
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "bdb0e78b140abaebc0db27e9133b84b3052dd5fa1db0a863fe514ca5472f071a",
+      "expectedSize": [
+        1920,
+        720
+      ]
+    },
+    {
+      "path": "TV/TVAssets.xcassets/TVIcon.brandassets/TopShelf.imageset/image@2x.png",
+      "size": [
+        3840,
+        1440
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "477af1e72019fc80256782c6cc96bebdaa0ac0d9304f8cafc7e7cc1c6367a655",
+      "expectedSize": [
+        3840,
+        1440
+      ]
+    },
+    {
+      "path": "TV/TVAssets.xcassets/TVIcon.brandassets/AppIcon.imagestack/Middle.imagestacklayer/Content.imageset/image.png",
+      "size": [
+        400,
+        240
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "ae12340573b41858a20dab3a853a68944227fb5a65682e0f7c59c4f5d017eede",
+      "expectedSize": [
+        400,
+        240
+      ],
+      "alphaBounds": [
+        87,
+        7,
+        308,
+        233
+      ],
+      "visibleAlphaBoundsAt32": [
+        113,
+        20,
+        285,
+        209
+      ]
+    },
+    {
+      "path": "TV/TVAssets.xcassets/TVIcon.brandassets/AppIcon.imagestack/Middle.imagestacklayer/Content.imageset/image@2x.png",
+      "size": [
+        800,
+        480
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "fb0ba9e6329b198fb4c060eacd6cb3b20a9e3ec9c8f9741647308129fd182855",
+      "expectedSize": [
+        800,
+        480
+      ],
+      "alphaBounds": [
+        174,
+        15,
+        617,
+        466
+      ],
+      "visibleAlphaBoundsAt32": [
+        225,
+        41,
+        569,
+        418
+      ]
+    },
+    {
+      "path": "TV/TVAssets.xcassets/TVIcon.brandassets/AppIcon.imagestack/Back.imagestacklayer/Content.imageset/image.png",
+      "size": [
+        400,
+        240
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "84bd592d13d344a83889fc2c9351d1e5357e4d5e094dbb484f38d38d63db6fb9",
+      "expectedSize": [
+        400,
+        240
+      ]
+    },
+    {
+      "path": "TV/TVAssets.xcassets/TVIcon.brandassets/AppIcon.imagestack/Back.imagestacklayer/Content.imageset/image@2x.png",
+      "size": [
+        800,
+        480
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "74f84a3473c764d674d5d74685b3d1dd65a33a5c2c3960db974e5f45a894f310",
+      "expectedSize": [
+        800,
+        480
+      ]
+    },
+    {
+      "path": "TV/TVAssets.xcassets/TVIcon.brandassets/AppIcon.imagestack/Front.imagestacklayer/Content.imageset/image.png",
+      "size": [
+        400,
+        240
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "35e307d931e1f2a9055ce0fd2cdab7698213e7a01ef87cf8da72623cca84b7e4",
+      "expectedSize": [
+        400,
+        240
+      ],
+      "alphaBounds": [
+        17,
+        36,
+        373,
+        208
+      ],
+      "visibleAlphaBoundsAt32": [
+        59,
+        54,
+        340,
+        184
+      ]
+    },
+    {
+      "path": "TV/TVAssets.xcassets/TVIcon.brandassets/AppIcon.imagestack/Front.imagestacklayer/Content.imageset/image@2x.png",
+      "size": [
+        800,
+        480
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "af4684c2348a74f5a08a6025fd9bb60a60b1be308d1970024ffeaf3f058a8d9f",
+      "expectedSize": [
+        800,
+        480
+      ],
+      "alphaBounds": [
+        34,
+        43,
+        753,
+        426
+      ],
+      "visibleAlphaBoundsAt32": [
+        118,
+        108,
+        682,
+        367
+      ]
+    },
+    {
+      "path": "TV/TVAssets.xcassets/TVIcon.brandassets/AppIcon-AppStore.imagestack/Middle.imagestacklayer/Content.imageset/image.png",
+      "size": [
+        1280,
+        768
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "049cc20679443ccff87f527b5ff96752dfd3fbc646dac098bde86d82dc7105d7",
+      "expectedSize": [
+        1280,
+        768
+      ],
+      "alphaBounds": [
+        279,
+        23,
+        993,
+        745
+      ],
+      "visibleAlphaBoundsAt32": [
+        361,
+        65,
+        910,
+        668
+      ]
+    },
+    {
+      "path": "TV/TVAssets.xcassets/TVIcon.brandassets/AppIcon-AppStore.imagestack/Middle.imagestacklayer/Content.imageset/image@2x.png",
+      "size": [
+        2560,
+        1536
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "7e68577cd5266551ffcfdf5a30628656e13a1d61aa32914ba1066db2999c7c14",
+      "expectedSize": [
+        2560,
+        1536
+      ],
+      "alphaBounds": [
+        558,
+        46,
+        1986,
+        1490
+      ],
+      "visibleAlphaBoundsAt32": [
+        722,
+        130,
+        1821,
+        1336
+      ]
+    },
+    {
+      "path": "TV/TVAssets.xcassets/TVIcon.brandassets/AppIcon-AppStore.imagestack/Back.imagestacklayer/Content.imageset/image.png",
+      "size": [
+        1280,
+        768
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "bf619e12a560e02b6ca1b9f18938657983a6cd0310560f61859d0d31476f4bbc",
+      "expectedSize": [
+        1280,
+        768
+      ]
+    },
+    {
+      "path": "TV/TVAssets.xcassets/TVIcon.brandassets/AppIcon-AppStore.imagestack/Back.imagestacklayer/Content.imageset/image@2x.png",
+      "size": [
+        2560,
+        1536
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "2c808e21c6a5a6954b9e88889b7b662de6c97c7922656c93c2243b1663ab1700",
+      "expectedSize": [
+        2560,
+        1536
+      ]
+    },
+    {
+      "path": "TV/TVAssets.xcassets/TVIcon.brandassets/AppIcon-AppStore.imagestack/Front.imagestacklayer/Content.imageset/image.png",
+      "size": [
+        1280,
+        768
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "f3cb473222407f56c2042464fe2166355a5bcc90227d028bbba0d167a115408e",
+      "expectedSize": [
+        1280,
+        768
+      ],
+      "alphaBounds": [
+        54,
+        66,
+        1207,
+        682
+      ],
+      "visibleAlphaBoundsAt32": [
+        188,
+        172,
+        1091,
+        587
+      ]
+    },
+    {
+      "path": "TV/TVAssets.xcassets/TVIcon.brandassets/AppIcon-AppStore.imagestack/Front.imagestacklayer/Content.imageset/image@2x.png",
+      "size": [
+        2560,
+        1536
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "45054e65e315e347c1e6f7685775e358523080ce566c37144ff5b6ad802a96ac",
+      "expectedSize": [
+        2560,
+        1536
+      ],
+      "alphaBounds": [
+        108,
+        130,
+        2423,
+        1401
+      ],
+      "visibleAlphaBoundsAt32": [
+        376,
+        345,
+        2183,
+        1173
+      ]
+    },
+    {
+      "path": "Vision/VisionAssets.xcassets/VisionIcon.solidimagestack/Middle.solidimagestacklayer/Content.imageset/Middle.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "f9283fd30ad8996d741201876f5a9f5348dc64ead0be0f7e127b036e59eff1e8",
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "alphaBounds": [
+        102,
+        103,
+        913,
+        922
+      ],
+      "visibleAlphaBoundsAt32": [
+        195,
+        150,
+        819,
+        834
+      ]
+    },
+    {
+      "path": "Vision/VisionAssets.xcassets/VisionIcon.solidimagestack/Back.solidimagestacklayer/Content.imageset/Back.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "alphaRange": [
+        255,
+        255
+      ],
+      "sha256": "7847445820393b385b6acdd41a465b53be1dd6fc96eff1a8f573bf350b0d3451",
+      "expectedSize": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "path": "Vision/VisionAssets.xcassets/VisionIcon.solidimagestack/Front.solidimagestacklayer/Content.imageset/Front.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "alphaRange": [
+        0,
+        255
+      ],
+      "sha256": "a2799d57ae7ba7f3dd951bb8b0809684c2970c8ec65b6bb36d3463ee0d09c00d",
+      "expectedSize": [
+        1024,
+        1024
+      ],
+      "alphaBounds": [
+        61,
+        76,
+        947,
+        944
+      ],
+      "visibleAlphaBoundsAt32": [
+        164,
+        223,
+        859,
+        788
+      ]
+    }
+  ],
+  "tvAndVisionSizesChecked": true,
+  "transparentLayerMarginsChecked": true,
+  "runtimeLimitation": "System focus motion and headset appearance are not certified by static image checks; inspect on the target device."
+}

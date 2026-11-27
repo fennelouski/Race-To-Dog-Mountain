@@ -1,0 +1,9 @@
+												57 heading macOS App, Value: 2
+													60 link 2.3.1 Ready for Review, Help: Ready for Review, Value: appstoreconnect.apple.com/apps/971329310/distribution/macos/version/inflight
+										108 heading macOS App Version 2.3.1, Value: 2
+												213 link 2.3.1 (2026112101), Value: appstoreconnect.apple.com/apps/971329310/testflight/macos/b0f1670d-0fcd-49da-ae66-98bde366a516/metadata
+											321 heading Item Ready to Submit, Value: 5
+												322 text Item Ready to Submit
+											323 content list Item Ready to Submit
+														328 text 2.3.1 (2026112101)
+											331 button Submit for Review

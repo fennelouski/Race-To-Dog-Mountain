@@ -1,0 +1,15 @@
+{
+  "appId": "971329310",
+  "platform": "tvOS",
+  "version": "2.3.1",
+  "build": "2026112101",
+  "date": "2026-11-24",
+  "displayedSubmissionTime": "8:12 AM",
+  "status": "Waiting for Review",
+  "submissionId": "10f603b1-8dc3-4f9a-9b4d-2b8deb1ca1d3",
+  "method": "Updated rejected review item, then Resubmit to App Review",
+  "previousIssue": "Guideline 2.1 - Information Needed - New App Submission",
+  "resolution": "Existing November 23 reply includes physical Apple TV launch-first demonstration and feature/access details; matching information already persisted in App Review Notes.",
+  "url": "https://appstoreconnect.apple.com/apps/971329310/distribution/reviewsubmissions/details/10f603b1-8dc3-4f9a-9b4d-2b8deb1ca1d3",
+  "evidence": "tvos-resubmitted.jpg"
+}

@@ -1,0 +1,24 @@
+{
+  "tool": "built-in image_gen",
+  "approvedConcept": "03-jungle-jewel",
+  "layers": [
+    {
+      "key": "mark",
+      "prompt": "Edit target: approved Jungle Jewel app icon. Extract ONLY the complete lime-and-turquoise interlocking vine T / hashtag emblem including its three leaf clusters and winding tendrils, faithfully preserve the exact geometry, materials, colors, highlights and internal transparent opening. Remove every bit of teal background, haze and cast background shadow. Isolate entire emblem on actual transparent background. No additions, no redesign, no text. Keep original square canvas and original placement and all leaf tips.",
+      "transparent": true,
+      "source": "/Users/nathanfennel/.codex/generated_images/01a1e95a-ea79-71e3-9803-e39461074c9e/exec-a783756a-811a-4906-8ffe-e732b939fb56.png"
+    },
+    {
+      "key": "back",
+      "prompt": "Edit target: approved Jungle Jewel icon. Remove the entire vine monogram, all leaves, all tendrils and every foreground object. Reconstruct ONLY the full-bleed softly luminous dark teal backdrop, with gentle turquoise ambient glow in center, deeper petrol teal at edges. Smooth quiet atmospheric game background, no shapes, no symbols, no text, no leaves, no mark, no border. Square opaque background, clean premium finish.",
+      "transparent": false,
+      "source": "/Users/nathanfennel/.codex/generated_images/01a1e95a-ea79-71e3-9803-e39461074c9e/exec-d76b454f-2072-4e4d-881c-67233a49239b.png"
+    },
+    {
+      "key": "leaf",
+      "prompt": "Supporting style reference: approved Jungle Jewel icon. Generate a square transparent foreground parallax accent layer in precisely the same glossy lime leaf style. ONLY TWO small separate leaf-and-curled-tendril clusters: one near upper left (x 21%, y 25%) and one near lower right (x 79%, y 75%). Leaves small, each cluster at most 15% of canvas width. Leave the entire central 55% of the canvas completely transparent for the primary mark. No T, no grid, no symbol, no background, no backdrop, no text. True transparent background. Soft dimensional glossy leaf details, restrained elegant highlights.",
+      "transparent": true,
+      "source": "/Users/nathanfennel/.codex/generated_images/01a1e95a-ea79-71e3-9803-e39461074c9e/exec-ada7e6c0-00ba-40d8-a1e6-d47d06e36776.png"
+    }
+  ]
+}

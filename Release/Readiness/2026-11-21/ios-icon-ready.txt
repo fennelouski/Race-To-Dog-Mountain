@@ -1,0 +1,19 @@
+      - heading "iOS App" [level=2]
+        - link "2.3.1 Ready for Review":
+          - text: 2.3.1 Ready for Review
+      - heading "macOS App" [level=2]
+        - link "2.3.1 Ready for Review":
+          - text: 2.3.1 Ready for Review
+  - heading "iOS App Version 2.3.1" [level=2]
+      - row "App Icon 2026112101 2.3.1 No":
+        - cell "App Icon 2026112101":
+          - link "2026112101":
+      - row "icon Tally Tangle iOS App 2.3":
+        - row "icon Tally Tangle iOS App 2.3":
+          - gridcell "iOS App":
+            - generic: iOS App
+  - textbox "Notes": Version 2.3.1 build 2026112101. New Jungle Jewel icons for iPhone, iPad, Watch and Messages. Solo and pass-and-play require no app account or internet. Optional friend games use the system Game Center account. The Messages extension prepares a 4 × 4 game bubble; the user taps Send. Watch friend games use the paired iPhone. Two-account Game Center delivery and physical-device comfort have not been verified.
+  - heading "Reset iOS App Store Summary Rating Edit" [level=3]:
+    - text: Reset iOS App Store Summary Rating
+          - link "iOS App 2.3.1":
+        - paragraph: 2.3.1 (2026112101)

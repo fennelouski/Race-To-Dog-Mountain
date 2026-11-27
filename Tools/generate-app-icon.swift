@@ -1,113 +1,131 @@
-// Tally Tangle icon: two braided vines (gold row player, mint column player) over a leafy canopy disc.
-// Run from the repository root. Writes the 1024 master, Vision depth layers, then resizes every
-// existing PNG icon in place with sips so each keeps its current pixel size.
+// Package the approved Jungle Jewel artwork for every Apple target.
+// Run `swift Tools/generate-app-icon.swift` from the repository root.
+// Image-generation originals and prompts live in Release/Brand/JungleJewel.
 import Foundation
 import CoreGraphics
+import CoreText
 import ImageIO
 import UniformTypeIdentifiers
 
-let size = 1024.0
-func color(_ r: Double, _ g: Double, _ b: Double, _ a: Double = 1) -> CGColor { CGColor(red: r, green: g, blue: b, alpha: a) }
-let ink = color(0.025, 0.12, 0.17), gold = color(1, 0.73, 0.28), mint = color(0.42, 0.88, 0.81)
-let stem = color(0.18, 0.48, 0.27), leaf = color(0.42, 0.74, 0.36), cream = color(1, 0.95, 0.82)
-
-func canvas() -> CGContext {
-    let c = CGContext(data: nil, width: 1024, height: 1024, bitsPerComponent: 8, bytesPerRow: 4096,
-                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
-    c.translateBy(x: 0, y: size); c.scaleBy(x: 1, y: -1) // top-left origin
-    c.setLineCap(.round); c.setLineJoin(.round)
+let brand = "Release/Brand/JungleJewel"
+let tv = "TV/TVAssets.xcassets/TVIcon.brandassets"
+let vision = "Vision/VisionAssets.xcassets/VisionIcon.solidimagestack"
+let fm = FileManager.default
+func load(_ path: String) -> CGImage {
+    guard let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil),
+          let image = CGImageSourceCreateImageAtIndex(source, 0, nil) else { fatalError("Missing artwork: \(path)") }
+    return image
+}
+let approved = load("\(brand)/approved-icon.png")
+let backdrop = load("\(brand)/back.png")
+let emblem = load("\(brand)/mark.png")
+let leaves = load("\(brand)/leaf.png")
+let shelf = load("\(brand)/top-shelf-master.png")
+let space = CGColorSpace(name: CGColorSpace.sRGB)!
+func canvas(_ w: Int, _ h: Int, opaque: Bool = false) -> CGContext {
+    let info = opaque ? CGImageAlphaInfo.noneSkipLast : CGImageAlphaInfo.premultipliedLast
+    let c = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+                      space: space, bitmapInfo: info.rawValue)!
+    c.interpolationQuality = .high
     return c
 }
-/// A vine climbing from the bottom; `phase` offsets the two strands so they braid.
-func strand(_ phase: Double) -> (Double) -> CGPoint {
-    { t in CGPoint(x: size / 2 + sin(t * .pi * 2.6 + phase) * 210 * (0.35 + t * 0.65), y: size * (0.94 - t * 0.78)) }
+func write(_ c: CGContext, _ path: String) {
+    let jpg = path.hasSuffix(".jpg")
+    let type = jpg ? UTType.jpeg.identifier : UTType.png.identifier
+    let dest = CGImageDestinationCreateWithURL(URL(fileURLWithPath: path) as CFURL, type as CFString, 1, nil)!
+    let props: [CFString: Any] = jpg ? [kCGImageDestinationLossyCompressionQuality: 0.96] : [:]
+    CGImageDestinationAddImage(dest, c.makeImage()!, props as CFDictionary)
+    precondition(CGImageDestinationFinalize(dest), "Cannot save \(path)")
 }
-func drawLeaf(_ c: CGContext, at p: CGPoint, angle: Double, length: Double, fill: CGColor) {
-    c.saveGState(); c.translateBy(x: p.x, y: p.y); c.rotate(by: angle)
-    let path = CGMutablePath()
-    path.move(to: .zero)
-    path.addQuadCurve(to: CGPoint(x: length, y: 0), control: CGPoint(x: length * 0.5, y: -length * 0.42))
-    path.addQuadCurve(to: .zero, control: CGPoint(x: length * 0.5, y: length * 0.42))
-    c.addPath(path); c.setFillColor(fill); c.fillPath(); c.restoreGState()
+func contain(_ image: CGImage, in rect: CGRect, on c: CGContext) {
+    let ratio = min(rect.width / CGFloat(image.width), rect.height / CGFloat(image.height))
+    let w = CGFloat(image.width) * ratio, h = CGFloat(image.height) * ratio
+    c.draw(image, in: CGRect(x: rect.midX - w / 2, y: rect.midY - h / 2, width: w, height: h))
 }
-/// Strokes a strand (all of it, or only the runs where it crosses in front) as an ink outline, then its colour.
-func drawVine(_ c: CGContext, phase: Double, tint: CGColor, frontOnly: Bool) {
-    let f = strand(phase), steps = 240
-    var runs: [CGMutablePath] = [], current: CGMutablePath?
-    for i in 0...steps {
-        let t = Double(i) / Double(steps)
-        if frontOnly && cos(t * Double.pi * 2.6 + phase) < 0 { current = nil; continue }
-        if let path = current { path.addLine(to: f(t)) } else { let path = CGMutablePath(); path.move(to: f(t)); runs.append(path); current = path }
+func cover(_ image: CGImage, in rect: CGRect, on c: CGContext) {
+    c.saveGState(); c.clip(to: rect)
+    let ratio = max(rect.width / CGFloat(image.width), rect.height / CGFloat(image.height))
+    let w = CGFloat(image.width) * ratio, h = CGFloat(image.height) * ratio
+    c.draw(image, in: CGRect(x: rect.midX - w / 2, y: rect.midY - h / 2, width: w, height: h))
+    c.restoreGState()
+}
+func layer(_ name: String, w: Int, h: Int, vision: Bool = false) -> CGContext {
+    let c = canvas(w, h, opaque: name == "Back")
+    let rect = CGRect(x: 0, y: 0, width: w, height: h)
+    if name == "Back" { cover(backdrop, in: rect, on: c) }
+    if name == "Middle" {
+        // Center the emblem with clearance for TV focus motion and Vision's circular mask.
+        let side = CGFloat(vision ? w : h) * (vision ? 0.80 : 0.94)
+        contain(emblem, in: CGRect(x: rect.midX - side / 2, y: rect.midY - side / 2, width: side, height: side), on: c)
     }
-    c.setLineCap(frontOnly ? .butt : .round)
-    for (stroke, width) in [(ink, 66.0), (tint, 48.0)] {
-        for run in runs { c.addPath(run); c.setStrokeColor(stroke); c.setLineWidth(width); c.strokePath() }
+    if name == "Front" {
+        // Independent transparent leaf clusters create a third, visibly different depth plane.
+        let inset = vision ? CGFloat(w) * 0.06 : CGFloat(h) * 0.07
+        c.draw(leaves, in: rect.insetBy(dx: inset, dy: inset))
     }
+    return c
 }
-func drawLeaves(_ c: CGContext, phase: Double) {
-    let f = strand(phase)
-    for (n, t) in stride(from: 0.12, through: 0.92, by: 0.16).enumerated() {
-        let p = f(t), q = f(t + 0.01)
-        drawLeaf(c, at: p, angle: atan2(q.y - p.y, q.x - p.x) + (n % 2 == 0 ? 1.1 : -1.1), length: 120 - t * 40, fill: leaf)
-    }
-    drawLeaf(c, at: f(1), angle: -.pi / 2 + phase * 0.2, length: 90, fill: leaf)
-}
-
-func back(_ c: CGContext) {
-    c.setFillColor(ink); c.fill(CGRect(x: 0, y: 0, width: size, height: size))
-    c.setFillColor(color(0.16, 0.36, 0.30)); c.fillEllipse(in: CGRect(x: 212, y: 132, width: 600, height: 600))
-}
-func middle(_ c: CGContext) {
-    drawVine(c, phase: 0, tint: gold, frontOnly: false)
-    drawVine(c, phase: .pi, tint: mint, frontOnly: false)
-}
-func front(_ c: CGContext) {
-    drawVine(c, phase: 0, tint: gold, frontOnly: true) // gold passes over mint at alternate crossings
-    drawLeaves(c, phase: 0); drawLeaves(c, phase: .pi)
-    // Number tiles caught in the tangle.
-    for (x, y, s) in [(300.0, 610.0, 74.0), (650, 470, 62), (420, 300, 50)] {
-        c.saveGState(); c.translateBy(x: x, y: y); c.rotate(by: 0.18)
-        let r = CGRect(x: -s / 2, y: -s / 2, width: s, height: s)
-        c.addPath(CGPath(roundedRect: r.insetBy(dx: -6, dy: -6), cornerWidth: 16, cornerHeight: 16, transform: nil)); c.setFillColor(ink); c.fillPath()
-        c.addPath(CGPath(roundedRect: r, cornerWidth: 12, cornerHeight: 12, transform: nil)); c.setFillColor(cream); c.fillPath()
-        c.restoreGState()
+let squareRoots = ["Tally Tangle/Images.xcassets/AppIcon.appiconset", "Tally Tangle/Icons/iphone",
+                   "Messages/Assets.xcassets/AppIcon.appiconset", "Watch/WatchAssets.xcassets/WatchIcon.appiconset"]
+var exports = 0
+for root in squareRoots {
+    for file in try fm.contentsOfDirectory(atPath: root) where file.hasSuffix(".png") || file.hasPrefix("iTunesArtwork") {
+        let path = "\(root)/\(file)", old = load(path)
+        guard old.width == old.height else { continue }
+        let c = canvas(old.width, old.height, opaque: true)
+        let rect = CGRect(x: 0, y: 0, width: old.width, height: old.height)
+        if root.hasPrefix("Watch/") {
+            cover(backdrop, in: rect, on: c)
+            contain(emblem, in: rect.insetBy(dx: rect.width * 0.10, dy: rect.height * 0.10), on: c)
+        } else { c.draw(approved, in: rect) }
+        write(c, path); exports += 1
     }
 }
-
-func write(_ image: CGImage, to path: String) {
-    let d = CGImageDestinationCreateWithURL(URL(fileURLWithPath: path) as CFURL, UTType.png.identifier as CFString, 1, nil)!
-    CGImageDestinationAddImage(d, image, [kCGImagePropertyPNGDictionary: [kCGImagePropertyPNGDescription: "Tally Tangle icon rendered by Tools/generate-app-icon.swift"]] as CFDictionary)
-    precondition(CGImageDestinationFinalize(d), "Could not write \(path)")
+let legacy = canvas(1024, 1024, opaque: true)
+legacy.draw(approved, in: CGRect(x: 0, y: 0, width: 1024, height: 1024))
+write(legacy, "Tally Tangle/Icons/Tally Tangle Full Size Icon.png")
+for name in ["Back", "Middle", "Front"] {
+    write(layer(name, w: 1024, h: 1024, vision: true), "\(vision)/\(name).solidimagestacklayer/Content.imageset/\(name).png")
 }
-
-// Vision Pro depth layers.
-let vision = "Vision/VisionAssets.xcassets/VisionIcon.solidimagestack"
-for (name, draw) in [("Back", back), ("Middle", middle), ("Front", front)] as [(String, (CGContext) -> Void)] {
-    let c = canvas(); draw(c)
-    write(c.makeImage()!, to: "\(vision)/\(name).solidimagestacklayer/Content.imageset/\(name).png")
-}
-// Flattened opaque master.
-let master = canvas(); back(master); middle(master); front(master)
-let flat = CGContext(data: nil, width: 1024, height: 1024, bitsPerComponent: 8, bytesPerRow: 4096,
-                     space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue)!
-flat.draw(master.makeImage()!, in: CGRect(x: 0, y: 0, width: size, height: size))
-let masterPath = "Tally Tangle/Images.xcassets/AppIcon.appiconset/AppIcon-1024.png"
-write(flat.makeImage()!, to: masterPath)
-
-// Every other square icon keeps its pixel size.
-let roots = ["Tally Tangle/Images.xcassets/AppIcon.appiconset", "Tally Tangle/Icons/iphone",
-             "Watch/WatchAssets.xcassets/WatchIcon.appiconset", "Messages/Assets.xcassets/AppIcon.appiconset"]
-for root in roots {
-    for file in (try? FileManager.default.contentsOfDirectory(atPath: root)) ?? [] {
-        let path = "\(root)/\(file)"
-        guard path != masterPath, file.hasSuffix(".png") || file.hasPrefix("iTunesArtwork"),
-              let source = CGImageSourceCreateWithURL(URL(fileURLWithPath: path) as CFURL, nil),
-              let props = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
-              let w = props[kCGImagePropertyPixelWidth] as? Int, let h = props[kCGImagePropertyPixelHeight] as? Int, w == h else { continue }
-        let p = Process(); p.executableURL = URL(fileURLWithPath: "/usr/bin/sips")
-        p.arguments = ["-s", "format", "png", "-z", "\(h)", "\(w)", masterPath, "--out", path]
-        p.standardOutput = FileHandle.nullDevice
-        try p.run(); p.waitUntilExit()
+for (stack, w, h) in [("AppIcon.imagestack", 400, 240), ("AppIcon-AppStore.imagestack", 1280, 768)] {
+    for scale in [1, 2] {
+        let suffix = scale == 1 ? "" : "@2x"
+        let layers = ["Back", "Middle", "Front"].map { name -> CGContext in
+            let c = layer(name, w: w * scale, h: h * scale)
+            write(c, "\(tv)/\(stack)/\(name).imagestacklayer/Content.imageset/image\(suffix).png")
+            return c
+        }
+        if scale == 2 {
+            let c = canvas(w * scale, h * scale, opaque: true)
+            for l in layers { c.draw(l.makeImage()!, in: CGRect(x: 0, y: 0, width: w * scale, height: h * scale)) }
+            write(c, "\(brand)/\(stack == "AppIcon.imagestack" ? "tv-icon-preview" : "tv-store-icon-preview").png")
+        }
     }
 }
-print("Generated Tally Tangle icons.")
+for (name, w) in [("TopShelf", 1920), ("TopShelfWide", 2320)] {
+    for scale in [1, 2] {
+        let c = canvas(w * scale, 720 * scale, opaque: true)
+        cover(shelf, in: CGRect(x: 0, y: 0, width: w * scale, height: 720 * scale), on: c)
+        write(c, "\(tv)/\(name).imageset/image@\(scale)x.png")
+    }
+}
+// Dynamic shelves retain actual shipped gameplay, framed by the new identity.
+for i in 1...3 {
+    let c = canvas(1920, 1080, opaque: true)
+    cover(backdrop, in: CGRect(x: 0, y: 0, width: 1920, height: 1080), on: c)
+    contain(emblem, in: CGRect(x: 90, y: 390, width: 540, height: 540), on: c)
+    let font = CTFontCreateWithName("AvenirNext-Bold" as CFString, 58, nil)
+    let attrs: [NSAttributedString.Key: Any] = [.init(kCTFontAttributeName as String): font,
+        .init(kCTForegroundColorAttributeName as String): CGColor(red: 0.90, green: 1, blue: 0.83, alpha: 1)]
+    let line = CTLineCreateWithAttributedString(NSAttributedString(string: "Tally Tangle", attributes: attrs))
+    c.textPosition = CGPoint(x: 140, y: 280); CTLineDraw(line, c)
+    let card = CGRect(x: 730, y: 230, width: 1100, height: 618.75)
+    c.setFillColor(CGColor(red: 0.30, green: 0.92, blue: 0.72, alpha: 0.35))
+    c.addPath(CGPath(roundedRect: card.insetBy(dx: -3, dy: -3), cornerWidth: 32, cornerHeight: 32, transform: nil)); c.fillPath()
+    c.saveGState()
+    c.addPath(CGPath(roundedRect: card, cornerWidth: 30, cornerHeight: 30, transform: nil)); c.clip()
+    contain(load("\(brand)/OriginalShelf/shelf-item-\(i).jpg"), in: card, on: c)
+    c.restoreGState()
+    write(c, "TVShelf/shelf-item-\(i).jpg")
+}
+print("Packaged \(exports) square icons, Vision depth stack, both TV depth stacks, four Top Shelf fallback sizes and three gameplay shelves.")
