@@ -484,16 +484,8 @@ private struct MountainTVHome: View {
         let cell = (side - CGFloat(game.size - 1) * gap) / CGFloat(game.size)
         // A flat stack (no separate row/column stacks) gives zIndex one shared paint order.
         return ZStack(alignment: .topLeading) {
-            if !game.isOver {
-                let row = game.turn == 0
-                let lane = CGFloat(row ? game.row : game.column) * (cell + gap)
-                RoundedRectangle(cornerRadius: min(18, cell * 0.18))
-                    .fill(seatColor(game.turn).opacity(0.15))
-                    .frame(width: row ? side : cell, height: row ? cell : side)
-                    .offset(x: row ? 0 : lane, y: row ? lane : 0)
-                    .animation(canAnimate ? .easeInOut(duration: 0.7) : nil, value: game.moves)
-                    .allowsHitTesting(false).accessibilityHidden(true)
-            }
+            // Preserve the established board surface. Turn changes animate
+            // each tile's tint without adding a separate board-wide lane.
             ForEach(game.tiles) { tile in
                 let key = TVFocus.tile(tile.id)
                 let raised = focus == key || displayedComputerTile == tile.id
