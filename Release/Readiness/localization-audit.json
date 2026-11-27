@@ -4548,9 +4548,99 @@
   ],
   "uncataloguedLiteralUI": [
     {
+      "key": "Next",
+      "file": "Tally Tangle/MountainRules.swift",
+      "line": 89
+    },
+    {
+      "key": "Opponent for new games",
+      "file": "Tally Tangle/MountainViews.swift",
+      "line": 1525
+    },
+    {
+      "key": "Classic",
+      "file": "Tally Tangle/MountainViews.swift",
+      "line": 1526
+    },
+    {
+      "key": "Takes the largest number",
+      "file": "Tally Tangle/MountainGame.swift",
+      "line": 104
+    },
+    {
+      "key": "Limits your biggest reply",
+      "file": "Tally Tangle/MountainGame.swift",
+      "line": 105
+    },
+    {
+      "key": "Leaves fewer choices",
+      "file": "Tally Tangle/MountainGame.swift",
+      "line": 106
+    },
+    {
+      "key": "Leaves low-value replies",
+      "file": "Tally Tangle/MountainGame.swift",
+      "line": 107
+    },
+    {
+      "key": "Prefers steady routes",
+      "file": "Tally Tangle/MountainGame.swift",
+      "line": 108
+    },
+    {
+      "key": "Seeks uneven choices",
+      "file": "Tally Tangle/MountainGame.swift",
+      "line": 109
+    },
+    {
+      "key": "Keeps future routes open",
+      "file": "Tally Tangle/MountainGame.swift",
+      "line": 110
+    },
+    {
+      "key": "Avoids narrow escape routes",
+      "file": "Tally Tangle/MountainGame.swift",
+      "line": 111
+    },
+    {
+      "key": "Blocks high-value replies",
+      "file": "Tally Tangle/MountainGame.swift",
+      "line": 112
+    },
+    {
+      "key": "Plans around even choices",
+      "file": "Tally Tangle/MountainGame.swift",
+      "line": 113
+    },
+    {
+      "key": "Leaves a tempting low number",
+      "file": "Tally Tangle/MountainGame.swift",
+      "line": 114
+    },
+    {
+      "key": "Balances points and control",
+      "file": "Tally Tangle/MountainGame.swift",
+      "line": 115
+    },
+    {
+      "key": "Looks for a winning finish",
+      "file": "Tally Tangle/MountainGame.swift",
+      "line": 116
+    },
+    {
+      "key": "Takes risks when behind",
+      "file": "Tally Tangle/MountainGame.swift",
+      "line": 117
+    },
+    {
+      "key": "Changes plans with the lead",
+      "file": "Tally Tangle/MountainGame.swift",
+      "line": 118
+    },
+    {
       "key": "Back to home",
       "file": "TV/MountainTVApp.swift",
-      "line": 371
+      "line": 407
     }
   ],
   "scopeNotes": [

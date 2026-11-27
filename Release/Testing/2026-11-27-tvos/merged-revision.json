@@ -1,0 +1,14 @@
+{
+  "revision": "5d6433c4dcd72426cf25dd63b5eb4a2b6b1f162e",
+  "binary_sha256": "9544f733b08aabe1895e2ed85a187b33e85d5b483cf24c35084e336884dac4bf",
+  "result_bundle": "/tmp/tally-main-merged-shelf.xcresult",
+  "passed": 1,
+  "failed": 0,
+  "simulator": "Apple TV 4K (3rd generation), tvOS 26.4",
+  "checks": [
+    "Full tvOS app and embedded Top Shelf build",
+    "All three Top Shelf links using XCUIRemote",
+    "18 legacy save IDs and 15 new saved profiles",
+    "500 seeded rival boards and 108 legal four-move tutorial paths"
+  ]
+}
